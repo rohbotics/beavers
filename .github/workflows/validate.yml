@@ -1,0 +1,29 @@
+name: Validate
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    env:
+      SLINT_NO_QT: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Install build libraries and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfontconfig1-dev libudev-dev libxkbcommon-dev libwayland-dev libegl1-mesa-dev fonts-dejavu-core fonts-liberation
+      - name: Validate behavior and rendered UI
+        run: python3 scripts/validate.py
+      - name: Retain logs and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-validation-linux
+          path: target/ui-validation/
+          if-no-files-found: warn

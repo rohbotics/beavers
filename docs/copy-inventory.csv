@@ -1,0 +1,1099 @@
+source,first_line,occurrences,kind,current_literal
+ui/app.slint,1,1,data / identifier / fragment,std-widgets.slint
+ui/app.slint,52,2,UI text / choice candidate,UTC
+ui/app.slint,52,1,UI text / choice candidate, !
+ui/app.slint,52,1,UI text / choice candidate, D
+ui/app.slint,53,2,UI text / choice candidate,CALLSIGN
+ui/app.slint,54,1,UI text / choice candidate,EXCHANGE
+ui/app.slint,55,2,UI text / choice candidate,MHz
+ui/app.slint,56,1,UI text / choice candidate,BAND
+ui/app.slint,57,2,UI text / choice candidate,MODE
+ui/app.slint,130,1,UI text / choice candidate,Contacts. Arrow keys select; Enter edits.
+ui/app.slint,139,1,UI text / choice candidate, MHz 
+ui/app.slint,139,1,UI text / choice candidate, Needs review
+ui/app.slint,139,1,UI text / choice candidate, Duplicate
+ui/app.slint,192,1,UI text / choice candidate,\{root.help == 
+ui/app.slint,192,1,UI text / choice candidate, ? root.text : root.help}
+ui/app.slint,279,2,UI text / choice candidate, MHz
+ui/app.slint,287,1,UI text / choice candidate,Edit frequency
+ui/app.slint,308,1,UI text / choice candidate,Frequency in MHz
+ui/app.slint,329,1,UI text / choice candidate,Frequency in MHz · Enter to save · Esc to cancel
+ui/app.slint,351,2,data / identifier / fragment,1D
+ui/app.slint,352,4,data / identifier / fragment,SCV
+ui/app.slint,362,2,data / identifier / fragment,2026-06-27 18:00
+ui/app.slint,375,2,UI text / choice candidate,New contest log
+ui/app.slint,392,1,UI text / choice candidate,2026 rules
+ui/app.slint,393,1,UI text / choice candidate,Close setup
+ui/app.slint,393,2,format / reference / path,icons/close.svg
+ui/app.slint,396,1,UI text / choice candidate,Choose a contest and enter your station details.
+ui/app.slint,403,1,UI text / choice candidate,Contest
+ui/app.slint,404,1,UI text / choice candidate,ARRL Field Day
+ui/app.slint,404,1,UI text / choice candidate,California QSO Party
+ui/app.slint,405,1,data / identifier / fragment,SO
+ui/app.slint,405,1,data / identifier / fragment,SCLA
+ui/app.slint,405,1,data / identifier / fragment,2026-10-03 16:00
+ui/app.slint,408,2,UI text / choice candidate,Station callsign
+ui/app.slint,409,2,UI text / choice candidate,Class
+ui/app.slint,409,2,UI text / choice candidate,Category
+ui/app.slint,409,2,UI text / choice candidate,2A
+ui/app.slint,409,1,UI text / choice candidate,"SO, SOA or MS"
+ui/app.slint,410,2,UI text / choice candidate,Section
+ui/app.slint,410,1,UI text / choice candidate,Location
+ui/app.slint,410,1,UI text / choice candidate,"SCLA, OR, BC or DX"
+ui/app.slint,410,1,UI text / choice candidate,Station location
+ui/app.slint,411,1,UI text / choice candidate,Class: transmitter count followed by A–F. Section: ARRL/RAC section code.
+ui/app.slint,411,1,UI text / choice candidate,"Fixed station only. SO/SOA: one person operates and logs. MS: at least two transmitting operators. Location: 4-letter CA county code, state, province or DX."
+ui/app.slint,412,1,UI text / choice candidate,Operators
+ui/app.slint,412,1,UI text / choice candidate,"Callsigns, separated by commas"
+ui/app.slint,412,1,UI text / choice candidate,Operator callsigns
+ui/app.slint,413,3,UI text / choice candidate,Logger callsign
+ui/app.slint,414,1,UI text / choice candidate,Maximum power (W)
+ui/app.slint,414,1,UI text / choice candidate,Mains power
+ui/app.slint,414,1,UI text / choice candidate,Generator / vehicle battery
+ui/app.slint,414,1,UI text / choice candidate,Battery / renewable
+ui/app.slint,415,1,UI text / choice candidate,Enter the maximum power used during the whole operation.
+ui/app.slint,415,1,UI text / choice candidate, Battery / renewable must not be charged by a vehicle.
+ui/app.slint,416,1,UI text / choice candidate,Start time (UTC)
+ui/app.slint,416,2,UI text / choice candidate,Setup began after 18:00 UTC on June 27
+ui/app.slint,417,1,UI text / choice candidate,"Fixed station only. Late setup allows up to 27 hours of operation; otherwise, up to 24 hours."
+ui/app.slint,418,1,UI text / choice candidate,Export details (optional)
+ui/app.slint,419,2,UI text / choice candidate,Name
+ui/app.slint,419,1,UI text / choice candidate,Submission name
+ui/app.slint,420,3,UI text / choice candidate,Email
+ui/app.slint,420,1,UI text / choice candidate,Submission email
+ui/app.slint,421,3,UI text / choice candidate,Postal address
+ui/app.slint,421,1,UI text / choice candidate,Submission address
+ui/app.slint,422,3,UI text / choice candidate,Club (optional)
+ui/app.slint,423,1,UI text / choice candidate,"Phone: 1 point. CW/data: 2. Power limit: 100 W for D/E/F, 500 W for A/B/C. Add bonuses in Review."
+ui/app.slint,423,1,UI text / choice candidate,"CW/phone: 3 points. CA stations send a county code; others send a state, province or DX."
+ui/app.slint,431,1,UI text / choice candidate,Cancel
+ui/app.slint,432,1,UI text / choice candidate,Creating…
+ui/app.slint,432,1,SQL / technical,Create log
+ui/app.slint,461,2,UI text / choice candidate,Review & export
+ui/app.slint,464,1,UI text / choice candidate,Name for contest entry
+ui/app.slint,472,1,UI text / choice candidate,Review next contact
+ui/app.slint,473,1,UI text / choice candidate,Total participants
+ui/app.slint,473,1,UI text / choice candidate,"Include operators, loggers and visitors."
+ui/app.slint,479,1,UI text / choice candidate,\{bonus.help}
+ui/app.slint,481,1,UI text / choice candidate,Evidence file or note
+ui/app.slint,487,1,UI text / choice candidate,"Off-times (UTC), one per line. Each must last at least 15 minutes."
+ui/app.slint,488,1,UI text / choice candidate,Example: 2026-10-03 23:00 / 2026-10-04 00:00
+ui/app.slint,491,1,UI text / choice candidate,"Check exchanges, excluded contacts, times, category and bonus evidence. Keep incomplete contacts in the log."
+ui/app.slint,492,1,UI text / choice candidate,I've reviewed this log.
+ui/app.slint,493,1,UI text / choice candidate,"Exports a summary, dupe sheet, ADIF and review notes. Submit through the ARRL website with your bonus evidence."
+ui/app.slint,493,1,UI text / choice candidate,"Exports Cabrillo, ADIF and review notes. Upload the Cabrillo file to CQP."
+ui/app.slint,493,1,UI text / choice candidate,CQP county-line contacts export one QSO per county with the same serial. CW checks use US phone segments (except 160m); verify local limits. GOTA and satellite stations are not supported.
+ui/app.slint,496,1,UI text / choice candidate,Save review
+ui/app.slint,497,1,UI text / choice candidate,Export contest files
+ui/app.slint,498,1,UI text / choice candidate,Export ADIF & notes
+ui/app.slint,499,1,UI text / choice candidate,Close
+ui/app.slint,505,1,UI text / choice candidate,Logger · operator display
+ui/app.slint,522,1,UI text / choice candidate, MHz · 
+ui/app.slint,523,2,UI text / choice candidate,—
+ui/app.slint,527,1,UI text / choice candidate,SEND  
+ui/app.slint,537,1,UI text / choice candidate,Logger · 
+ui/app.slint,538,2,runtime / document text candidate,Field Day
+ui/app.slint,544,4,data / identifier / fragment,20m
+ui/app.slint,545,1,data / identifier / fragment,CLASS
+ui/app.slint,547,1,data / identifier / fragment,SECTION
+ui/app.slint,601,3,runtime / document text candidate,Not set
+ui/app.slint,616,1,data / identifier / fragment,sans-serif
+ui/app.slint,625,3,data / identifier / fragment,USB
+ui/app.slint,625,3,data / identifier / fragment,CW
+ui/app.slint,625,3,data / identifier / fragment,Data
+ui/app.slint,625,3,data / identifier / fragment,LSB
+ui/app.slint,625,3,data / identifier / fragment,FM
+ui/app.slint,625,3,data / identifier / fragment,AM
+ui/app.slint,633,1,data / identifier / fragment,14.250
+ui/app.slint,636,1,runtime / document text candidate,Uncertain exchange  
+ui/app.slint,636,1,runtime / document text candidate,Not scored
+ui/app.slint,702,1,UI text / choice candidate,OUR CALLSIGN
+ui/app.slint,703,1,UI text / choice candidate,Our callsign
+ui/app.slint,705,1,UI text / choice candidate,Set up a log to begin
+ui/app.slint,712,1,UI text / choice candidate,SENT
+ui/app.slint,712,1,UI text / choice candidate,SEND
+ui/app.slint,712,1,UI text / choice candidate, · SERIAL / LOCATION
+ui/app.slint,712,1,UI text / choice candidate, · CLASS / SECTION
+ui/app.slint,713,1,UI text / choice candidate,Our sent exchange
+ui/app.slint,730,1,UI text / choice candidate,EDIT CONTACT
+ui/app.slint,730,1,UI text / choice candidate,CURRENT CONTACT
+ui/app.slint,731,2,UI text / choice candidate,DUPE
+ui/app.slint,749,1,UI text / choice candidate,Switch to Search & Pounce
+ui/app.slint,749,1,UI text / choice candidate,Switch to Run
+ui/app.slint,749,1,format / reference / path,icons/radio.svg
+ui/app.slint,749,1,format / reference / path,icons/search.svg
+ui/app.slint,760,1,UI text / choice candidate,Callsign
+ui/app.slint,763,1,UI text / choice candidate,W1AW
+ui/app.slint,787,1,UI text / choice candidate,123
+ui/app.slint,880,1,UI text / choice candidate,Log contact · Enter
+ui/app.slint,880,1,format / reference / path,icons/check.svg
+ui/app.slint,881,1,UI text / choice candidate,Skip serial
+ui/app.slint,881,1,UI text / choice candidate,Clear entry
+ui/app.slint,881,1,UI text / choice candidate,Clear the entry and skip this serial.
+ui/app.slint,881,1,UI text / choice candidate,Clear the unfinished contact.
+ui/app.slint,885,1,UI text / choice candidate,Save
+ui/app.slint,886,1,SQL / technical,Delete
+ui/app.slint,887,1,UI text / choice candidate,Cancel edit
+ui/app.slint,887,1,UI text / choice candidate,Cancel these changes and return to the unfinished contact.
+ui/app.slint,904,1,UI text / choice candidate,Operator
+ui/app.slint,905,1,UI text / choice candidate,Operator callsign
+ui/app.slint,906,1,UI text / choice candidate,Logger
+ui/app.slint,909,2,UI text / choice candidate,Notes
+ui/app.slint,911,1,UI text / choice candidate,Uncertain exchange
+ui/app.slint,912,1,UI text / choice candidate,Don't score this contact
+ui/app.slint,915,1,UI text / choice candidate,UTC date and time
+ui/app.slint,915,1,UI text / choice candidate,Contact time (UTC)
+ui/app.slint,915,1,UI text / choice candidate,UTC date and time: YYYY-MM-DD HH:MM:SS
+ui/app.slint,916,1,UI text / choice candidate,Contact frequency (MHz)
+ui/app.slint,927,1,UI text / choice candidate,Hide contact details
+ui/app.slint,927,1,UI text / choice candidate,Show contact details
+ui/app.slint,927,1,UI text / choice candidate, · has notes or flags
+ui/app.slint,928,1,format / reference / path,icons/chevron-up.svg
+ui/app.slint,928,1,format / reference / path,icons/chevron-down.svg
+ui/app.slint,951,1,UI text / choice candidate,20m · US license limits
+ui/app.slint,953,1,UI text / choice candidate,LICENSE CLASS
+ui/app.slint,957,1,UI text / choice candidate,Novice
+ui/app.slint,957,1,UI text / choice candidate,Technician
+ui/app.slint,957,1,UI text / choice candidate,General
+ui/app.slint,957,1,UI text / choice candidate,Advanced
+ui/app.slint,957,1,UI text / choice candidate,Extra
+ui/app.slint,965,2,data / identifier / fragment,E
+ui/app.slint,966,2,data / identifier / fragment,E/A/G
+ui/app.slint,968,1,data / identifier / fragment,E/A
+ui/app.slint,974,1,UI text / choice candidate,14.000
+ui/app.slint,984,1,UI text / choice candidate,14.350
+ui/app.slint,988,1,UI text / choice candidate, · License limits shown for US 20m only.
+ui/app.slint,991,1,UI text / choice candidate,Contacts · 
+ui/app.slint,995,1,UI text / choice candidate,Restore 
+ui/app.slint,1015,1,UI text / choice candidate,Log notification
+ui/app.slint,1020,1,UI text / choice candidate,Retry save
+ui/app.slint,1024,1,UI text / choice candidate,LOG
+ui/app.slint,1027,1,UI text / choice candidate,Current log
+ui/app.slint,1033,1,UI text / choice candidate,Backing up…
+ui/app.slint,1033,1,UI text / choice candidate,Back up
+ui/app.slint,1034,1,UI text / choice candidate,New log
+ui/app.slint,1040,1,UI text / choice candidate,RADIO
+ui/app.slint,1041,1,UI text / choice candidate,disconnected
+ui/app.slint,1049,2,UI text / choice candidate,monospace
+ui/app.slint,1053,1,UI text / choice candidate,LOCAL
+ui/app.slint,1058,1,UI text / choice candidate,Light mode
+ui/app.slint,1058,1,UI text / choice candidate,Dark mode
+ui/app.slint,1058,1,format / reference / path,icons/sun.svg
+ui/app.slint,1058,1,format / reference / path,icons/moon.svg
+ui/app.slint,1059,1,UI text / choice candidate,Open operator display
+ui/app.slint,1059,1,UI text / choice candidate,Operator display
+ui/app.slint,1059,1,format / reference / path,icons/monitor.svg
+ui/app.slint,1104,1,UI text / choice candidate,Location suggestions
+ui/app.slint,1104,1,UI text / choice candidate,Section suggestions
+ui/app.slint,1113,2,UI text / choice candidate, — 
+ui/app.slint,1127,1,UI text / choice candidate,↑/↓ choose · Enter select · Esc close
+src/main.rs,14,1,data / identifier / fragment,windows
+src/main.rs,15,1,data / identifier / fragment,LOCALAPPDATA
+src/main.rs,16,1,data / identifier / fragment,macos
+src/main.rs,17,2,data / identifier / fragment,HOME
+src/main.rs,17,1,runtime / document text candidate,Library/Application Support
+src/main.rs,19,1,data / identifier / fragment,XDG_DATA_HOME
+src/main.rs,21,1,data / identifier / fragment,.local/share
+src/main.rs,23,1,runtime / document text candidate,Can't find the app data folder. Use --database PATH.
+src/main.rs,24,1,data / identifier / fragment,logger
+src/main.rs,25,1,format / reference / path,demo-cqp-v3.sqlite
+src/main.rs,27,1,format / reference / path,demo-v3.sqlite
+src/main.rs,29,1,format / reference / path,logger-v3.sqlite
+src/main.rs,39,1,data / identifier / fragment,--database
+src/main.rs,41,1,runtime / document text candidate,--database requires a path.
+src/main.rs,44,1,data / identifier / fragment,--restore-from
+src/main.rs,47,1,runtime / document text candidate,--restore-from requires a backup path.
+src/main.rs,50,1,data / identifier / fragment,--session
+src/main.rs,53,1,runtime / document text candidate,--session requires an ID.
+src/main.rs,55,1,runtime / document text candidate,Invalid log ID for --session.
+src/main.rs,59,1,data / identifier / fragment,--demo
+src/main.rs,60,1,data / identifier / fragment,--demo-cqp
+src/main.rs,64,1,data / identifier / fragment,--help
+src/main.rs,64,1,data / identifier / fragment,-h
+src/main.rs,65,1,runtime / document text candidate,"Usage: logger [--database PATH] [--session UUID] [--demo | --demo-cqp] [--restore-from BACKUP]
+Reopens your last log. Demo logs are saved separately.
+Create a Field Day or CQP log using 2026 rules."
+src/main.rs,68,1,runtime / document text candidate,Unknown argument: {}
+src/main.rs,72,1,runtime / document text candidate,Use --database with a new destination path when restoring a backup.
+src/main.rs,83,1,runtime / document text candidate,"Couldn't restore the backup.
+Details: {error}"
+src/main.rs,85,1,runtime / document text candidate,Opening log: {}
+src/main.rs,87,1,runtime / document text candidate,"This log couldn't be opened.
+Details: {error}"
+src/main.rs,106,1,data / identifier / fragment,logger-ui-{}
+src/main.rs,108,1,format / reference / path,log.sqlite
+src/application.rs,15,1,data / identifier / fragment,logger.field-day-entry.v1
+src/application.rs,138,4,data / identifier / fragment,W6DEMO
+src/application.rs,138,2,data / identifier / fragment,SCLA
+src/application.rs,160,1,runtime / document text candidate,selected session
+src/application.rs,168,1,data / identifier / fragment,callsign
+src/application.rs,169,8,data / identifier / fragment,class
+src/application.rs,169,1,data / identifier / fragment,1D
+src/application.rs,170,8,data / identifier / fragment,section
+src/application.rs,170,1,data / identifier / fragment,SCV
+src/application.rs,179,1,runtime / document text candidate,Field Day · demo
+src/application.rs,181,1,runtime / document text candidate,Untitled log
+src/application.rs,188,1,data / identifier / fragment,entry-prototype-v1
+src/application.rs,195,1,runtime / document text candidate,choose a session with --session ID: {}
+src/application.rs,198,1,data / identifier / fragment,{} ({})
+src/application.rs,200,1,data / identifier / fragment,", "
+src/application.rs,225,1,runtime / document text candidate,Unfinished contact restored.
+src/application.rs,275,2,data / identifier / fragment,_serial_allocation
+src/application.rs,281,3,runtime / document text candidate,Wait for the current operation to finish.
+src/application.rs,304,1,data / identifier / fragment,session
+src/application.rs,321,1,runtime / document text candidate,Set up a contest log before exporting.
+src/application.rs,343,1,data / identifier / fragment,{} {} {}
+src/application.rs,346,1,runtime / document text candidate,%m-%d %H:%M
+src/application.rs,349,1,data / identifier / fragment,Log
+src/application.rs,351,1,runtime / document text candidate,{} {label}: {}
+src/application.rs,352,1,data / identifier / fragment,Check
+src/application.rs,352,1,runtime / document text candidate,Note ·
+src/application.rs,357,1,runtime / document text candidate,No contact issues found. Check log details and bonus evidence before exporting.
+src/application.rs,365,1,data / identifier / fragment,operator:{name}
+src/application.rs,400,1,runtime / document text candidate,Log opened.
+src/application.rs,432,1,format / reference / path,.backup-{}-{}.sqlite
+src/application.rs,433,1,data / identifier / fragment,%Y%m%dT%H%M%SZ
+src/application.rs,475,1,runtime / document text candidate,Resolve this contact's conflicting revisions before editing.
+src/application.rs,521,5,data / identifier / fragment,operator
+src/application.rs,521,6,data / identifier / fragment,logger
+src/application.rs,548,1,runtime / document text candidate,Choose a location from the suggestions.
+src/application.rs,550,1,runtime / document text candidate,Choose a section from the suggestions.
+src/application.rs,566,1,runtime / document text candidate,"Enter a callsign, serial and location."
+src/application.rs,568,1,runtime / document text candidate,"Enter a callsign, class and section."
+src/application.rs,583,1,data / identifier / fragment,unknown
+src/application.rs,585,3,data / identifier / fragment,20m
+src/application.rs,650,1,runtime / document text candidate,Saved changes to
+src/application.rs,662,1,data / identifier / fragment,Logged
+src/application.rs,669,1,runtime / document text candidate,{verb} {call}.
+src/application.rs,690,1,runtime / document text candidate,Deleted {call}.
+src/application.rs,710,1,runtime / document text candidate,Restored {}.
+src/application.rs,749,4,data / identifier / fragment,location
+src/application.rs,789,1,runtime / document text candidate,Opening log…
+src/application.rs,791,1,runtime / document text candidate,Preparing next serial…
+src/application.rs,793,1,runtime / document text candidate,Saving review…
+src/application.rs,795,1,runtime / document text candidate,Exporting…
+src/application.rs,797,1,runtime / document text candidate,Saving…
+src/application.rs,799,1,runtime / document text candidate,Backing up…
+src/application.rs,855,1,runtime / document text candidate,Entry cleared. Serial skipped.
+src/application.rs,871,1,runtime / document text candidate,Review saved.
+src/application.rs,879,1,runtime / document text candidate,Exported to {}
+src/application.rs,884,1,runtime / document text candidate,"Couldn't export the log.
+Details: {error}"
+src/application.rs,892,1,runtime / document text candidate,Backup saved to {}
+src/application.rs,897,2,runtime / document text candidate,"Couldn't back up the log. Choose Back up to retry.
+Details: {error}"
+src/application.rs,985,1,runtime / document text candidate,"Couldn't save. Your entry is still here. Choose Retry save.
+Details: {error}"
+src/application.rs,1070,2,data / identifier / fragment,serial
+src/application.rs,1113,1,data / identifier / fragment,W1AW
+src/application.rs,1113,2,data / identifier / fragment,2A
+src/application.rs,1113,3,data / identifier / fragment,CT
+src/application.rs,1114,1,data / identifier / fragment,VE3XYZ
+src/application.rs,1114,1,data / identifier / fragment,3A
+src/application.rs,1114,2,data / identifier / fragment,ON
+src/application.rs,1115,1,data / identifier / fragment,K7ABC
+src/application.rs,1115,1,data / identifier / fragment,1B
+src/application.rs,1115,1,data / identifier / fragment,WWA
+src/application.rs,1116,1,data / identifier / fragment,N4DEMO
+src/application.rs,1116,1,data / identifier / fragment,4A
+src/application.rs,1116,1,data / identifier / fragment,GA
+src/application.rs,1117,1,data / identifier / fragment,W0TEST
+src/application.rs,1117,1,data / identifier / fragment,CO
+src/application.rs,1180,1,data / identifier / fragment,operator:W6DEMO
+src/application.rs,1185,2,data / identifier / fragment,W1DEMO
+src/application.rs,1185,1,data / identifier / fragment,0007
+src/application.rs,1186,1,data / identifier / fragment,K7DEMO
+src/application.rs,1186,1,data / identifier / fragment,0023
+src/application.rs,1186,1,data / identifier / fragment,WA
+src/application.rs,1187,1,data / identifier / fragment,VE3DEMO
+src/application.rs,1187,1,data / identifier / fragment,0012
+src/application.rs,1188,1,data / identifier / fragment,K6DEMO
+src/application.rs,1188,1,data / identifier / fragment,0042
+src/application.rs,1188,1,data / identifier / fragment,ALAM/SCLA
+src/application.rs,1189,1,data / identifier / fragment,0018
+src/application.rs,1246,1,runtime / document text candidate,Fictional CQP demo contact
+src/application.rs,1282,1,runtime / document text candidate,deletion history
+src/application.rs,1286,1,runtime / document text candidate,deletion revision
+src/application.rs,1307,1,runtime / document text candidate,multiple recovered workspaces require reconciliation
+src/application.rs,1337,1,runtime / document text candidate,recovered correction has no base snapshot
+src/application.rs,1444,1,data / identifier / fragment,contacts.adi
+src/application.rs,1448,1,data / identifier / fragment,review.txt
+src/application.rs,1456,1,data / identifier / fragment,logger-export-{}-{}
+src/application.rs,1457,1,data / identifier / fragment,%Y%m%dT%H%M%S
+src/application.rs,1468,1,runtime / document text candidate,Export not written: {error}
+src/ui_adapter.rs,16,1,data / identifier / fragment,Alpha
+src/ui_adapter.rs,16,1,data / identifier / fragment,Bravo
+src/ui_adapter.rs,16,1,data / identifier / fragment,Charlie
+src/ui_adapter.rs,16,1,data / identifier / fragment,Delta
+src/ui_adapter.rs,16,1,data / identifier / fragment,Echo
+src/ui_adapter.rs,16,1,data / identifier / fragment,Foxtrot
+src/ui_adapter.rs,16,1,data / identifier / fragment,Golf
+src/ui_adapter.rs,16,1,data / identifier / fragment,Hotel
+src/ui_adapter.rs,16,1,data / identifier / fragment,India
+src/ui_adapter.rs,17,1,data / identifier / fragment,Juliett
+src/ui_adapter.rs,17,1,data / identifier / fragment,Kilo
+src/ui_adapter.rs,17,1,data / identifier / fragment,Lima
+src/ui_adapter.rs,17,1,data / identifier / fragment,Mike
+src/ui_adapter.rs,17,1,data / identifier / fragment,November
+src/ui_adapter.rs,17,1,data / identifier / fragment,Oscar
+src/ui_adapter.rs,17,1,data / identifier / fragment,Papa
+src/ui_adapter.rs,17,1,data / identifier / fragment,Quebec
+src/ui_adapter.rs,17,1,data / identifier / fragment,Romeo
+src/ui_adapter.rs,18,1,data / identifier / fragment,Sierra
+src/ui_adapter.rs,18,1,data / identifier / fragment,Tango
+src/ui_adapter.rs,18,1,data / identifier / fragment,Uniform
+src/ui_adapter.rs,18,1,data / identifier / fragment,Victor
+src/ui_adapter.rs,18,1,data / identifier / fragment,Whiskey
+src/ui_adapter.rs,18,1,data / identifier / fragment,X-ray
+src/ui_adapter.rs,18,1,data / identifier / fragment,Yankee
+src/ui_adapter.rs,18,1,data / identifier / fragment,Zulu
+src/ui_adapter.rs,21,1,data / identifier / fragment,Zero
+src/ui_adapter.rs,21,1,data / identifier / fragment,One
+src/ui_adapter.rs,21,1,data / identifier / fragment,Two
+src/ui_adapter.rs,21,1,data / identifier / fragment,Three
+src/ui_adapter.rs,21,1,data / identifier / fragment,Four
+src/ui_adapter.rs,21,1,data / identifier / fragment,Five
+src/ui_adapter.rs,21,1,data / identifier / fragment,Six
+src/ui_adapter.rs,21,1,data / identifier / fragment,Seven
+src/ui_adapter.rs,21,1,data / identifier / fragment,Eight
+src/ui_adapter.rs,21,1,data / identifier / fragment,Nine
+src/ui_adapter.rs,30,1,data / identifier / fragment,Slash
+src/ui_adapter.rs,31,1,data / identifier / fragment,Dash
+src/ui_adapter.rs,38,1,data / identifier / fragment, · 
+src/ui_adapter.rs,43,1,runtime / document text candidate,{} · {} · practice
+src/ui_adapter.rs,44,1,data / identifier / fragment,{} · {}
+src/ui_adapter.rs,47,1,runtime / document text candidate,Field Day · local log
+src/ui_adapter.rs,48,1,runtime / document text candidate,Untitled log
+src/ui_adapter.rs,55,1,data / identifier / fragment,USB
+src/ui_adapter.rs,56,1,data / identifier / fragment,LSB
+src/ui_adapter.rs,57,1,data / identifier / fragment,CW
+src/ui_adapter.rs,58,1,data / identifier / fragment,Data
+src/ui_adapter.rs,67,2,data / identifier / fragment,FM
+src/ui_adapter.rs,68,2,data / identifier / fragment,AM
+src/ui_adapter.rs,75,1,data / identifier / fragment,{}.{:03}
+src/ui_adapter.rs,77,1,data / identifier / fragment,{}.{:06}
+src/ui_adapter.rs,86,1,data / identifier / fragment,%H:%M
+src/ui_adapter.rs,89,4,data / identifier / fragment,{} {}
+src/ui_adapter.rs,92,5,data / identifier / fragment,location
+src/ui_adapter.rs,93,2,data / identifier / fragment,serial
+src/ui_adapter.rs,95,3,data / identifier / fragment,class
+src/ui_adapter.rs,104,3,data / identifier / fragment,section
+src/ui_adapter.rs,135,2,data / identifier / fragment,Unknown
+src/ui_adapter.rs,143,2,data / identifier / fragment,operator
+src/ui_adapter.rs,148,2,data / identifier / fragment,logger
+src/ui_adapter.rs,153,2,data / identifier / fragment,utc
+src/ui_adapter.rs,155,2,data / identifier / fragment,frequency
+src/ui_adapter.rs,160,2,data / identifier / fragment,mode
+src/ui_adapter.rs,220,1,runtime / document text candidate,Could not finish saving: {error}
+src/ui_adapter.rs,320,1,runtime / document text candidate,CQP 2026
+src/ui_adapter.rs,322,1,runtime / document text candidate,Field Day
+src/ui_adapter.rs,330,2,data / identifier / fragment,callsign
+src/ui_adapter.rs,332,4,runtime / document text candidate,Not set
+src/ui_adapter.rs,335,1,data / identifier / fragment,SERIAL
+src/ui_adapter.rs,335,1,data / identifier / fragment,CLASS
+src/ui_adapter.rs,336,1,data / identifier / fragment,Serial
+src/ui_adapter.rs,336,1,data / identifier / fragment,Class
+src/ui_adapter.rs,339,1,data / identifier / fragment,LOCATION
+src/ui_adapter.rs,341,1,data / identifier / fragment,SECTION
+src/ui_adapter.rs,347,1,data / identifier / fragment,Location
+src/ui_adapter.rs,349,1,data / identifier / fragment,Section
+src/ui_adapter.rs,353,1,data / identifier / fragment,SCLA
+src/ui_adapter.rs,353,1,data / identifier / fragment,SCV
+src/ui_adapter.rs,358,1,data / identifier / fragment,—
+src/ui_adapter.rs,377,1,runtime / document text candidate,{} QSOs · {} points × {} + {} bonus = {} · {} to review
+src/ui_adapter.rs,389,1,runtime / document text candidate,Score {} · {} QSOs · {} to review
+src/ui_adapter.rs,397,2,runtime / document text candidate,Set up a contest log to see the score
+src/ui_adapter.rs,402,1,data / identifier / fragment,{}{}
+src/ui_adapter.rs,404,1,runtime / document text candidate,"Unsaved edits aren't included in the export.
+"
+src/ui_adapter.rs,483,4,runtime / document text candidate,%Y-%m-%d %H:%M:%S
+src/ui_adapter.rs,513,1,data / identifier / fragment,unknown
+src/ui_adapter.rs,543,1,data / identifier / fragment,?
+src/ui_adapter.rs,578,1,data / identifier / fragment,CA
+src/ui_adapter.rs,585,1,data / identifier / fragment,DX
+src/ui_adapter.rs,592,2,data / identifier / fragment,", "
+src/ui_adapter.rs,602,1,runtime / document text candidate,New multiplier: {potential}
+src/ui_adapter.rs,607,1,data / identifier / fragment,DUPE
+src/ui_adapter.rs,689,2,runtime / document text candidate,Unknown code
+src/ui_adapter.rs,788,1,runtime / document text candidate,Choose a frequency on a supported amateur band.
+src/ui_adapter.rs,1016,1,data / identifier / fragment,{} / {}
+src/ui_adapter.rs,1047,1,runtime / document text candidate,Enter each off-time as UTC start / end.
+src/ui_adapter.rs,1130,2,runtime / document text candidate,Enter a supported amateur-band frequency in MHz.
+src/ui_adapter.rs,1132,2,runtime / document text candidate,Enter a frequency from 14.000 to 14.350 MHz.
+src/ui_adapter.rs,1181,1,runtime / document text candidate,"Couldn't open the operator display.
+Details: {error}"
+src/ui_adapter.rs,1194,1,runtime / document text candidate,Fix the review fields or close Review before quitting.
+src/ui_adapter.rs,1236,4,data / identifier / fragment,%H:%M:%S
+src/ui_adapter.rs,1267,1,runtime / document text candidate,%Y-%m-%d %H:%M
+src/ui_adapter.rs,1273,1,runtime / document text candidate,"Use UTC: YYYY-MM-DD HH:MM, with optional seconds."
+src/ui_adapter.rs,1278,1,data / identifier / fragment,emergency
+src/ui_adapter.rs,1278,1,runtime / document text candidate,Emergency power (per transmitter)
+src/ui_adapter.rs,1279,1,data / identifier / fragment,media
+src/ui_adapter.rs,1279,1,runtime / document text candidate,Media coverage
+src/ui_adapter.rs,1280,1,data / identifier / fragment,public
+src/ui_adapter.rs,1280,1,runtime / document text candidate,Public location
+src/ui_adapter.rs,1281,1,data / identifier / fragment,table
+src/ui_adapter.rs,1281,1,runtime / document text candidate,Information table
+src/ui_adapter.rs,1282,2,data / identifier / fragment,sm-message
+src/ui_adapter.rs,1282,1,runtime / document text candidate,Message to SM / SEC
+src/ui_adapter.rs,1283,1,data / identifier / fragment,messages
+src/ui_adapter.rs,1283,1,runtime / document text candidate,Messages handled (max 10)
+src/ui_adapter.rs,1284,2,data / identifier / fragment,alternate
+src/ui_adapter.rs,1284,1,runtime / document text candidate,Alternate power (5 contacts)
+src/ui_adapter.rs,1285,1,data / identifier / fragment,bulletin
+src/ui_adapter.rs,1285,1,runtime / document text candidate,W1AW bulletin
+src/ui_adapter.rs,1286,1,data / identifier / fragment,education
+src/ui_adapter.rs,1286,1,runtime / document text candidate,Education activity
+src/ui_adapter.rs,1287,1,data / identifier / fragment,official
+src/ui_adapter.rs,1287,1,runtime / document text candidate,Elected official visit
+src/ui_adapter.rs,1288,2,data / identifier / fragment,agency
+src/ui_adapter.rs,1288,1,runtime / document text candidate,Served agency visit
+src/ui_adapter.rs,1289,2,data / identifier / fragment,web
+src/ui_adapter.rs,1289,1,runtime / document text candidate,Online entry
+src/ui_adapter.rs,1290,2,data / identifier / fragment,youth
+src/ui_adapter.rs,1290,1,runtime / document text candidate,Youth operators
+src/ui_adapter.rs,1291,1,data / identifier / fragment,social
+src/ui_adapter.rs,1291,1,runtime / document text candidate,Social media
+src/ui_adapter.rs,1292,2,data / identifier / fragment,safety
+src/ui_adapter.rs,1292,1,runtime / document text candidate,Safety officer (class A)
+src/ui_adapter.rs,1293,2,data / identifier / fragment,responsibility
+src/ui_adapter.rs,1293,1,runtime / document text candidate,Site responsibilities
+src/ui_adapter.rs,1300,1,runtime / document text candidate,Message to the Section Manager or Section Emergency Coordinator.
+src/ui_adapter.rs,1301,1,runtime / document text candidate,Make at least five contacts using alternate power.
+src/ui_adapter.rs,1302,1,runtime / document text candidate,"A visit by a representative of an agency served by local ARES, such as emergency management or the Red Cross."
+src/ui_adapter.rs,1303,1,runtime / document text candidate,Claim only after submitting the entry online. The app exports files; it does not submit them.
+src/ui_adapter.rs,1304,1,runtime / document text candidate,Youth must make contacts to qualify.
+src/ui_adapter.rs,1305,1,runtime / document text candidate,Designate a safety officer for class A and retain the required checklist.
+src/ui_adapter.rs,1306,1,runtime / document text candidate,"Designated people cover setup through teardown, check hazards and safety, and act as visitor contacts. Retain the signed checklist."
+src/ui_adapter.rs,1307,1,runtime / document text candidate,Check the Field Day rules and retain supporting evidence. GOTA and satellite bonuses are not supported.
+src/band.rs,31,1,runtime / document text candidate,No 20m access for this license
+src/band.rs,33,1,data / identifier / fragment,OK
+src/band.rs,35,1,runtime / document text candidate,Outside this license's limits
+src/contest/contact_issue.rs,30,1,runtime / document text candidate,Check the callsign.
+src/contest/contact_issue.rs,31,1,runtime / document text candidate,Callsign matches our station.
+src/contest/contact_issue.rs,32,1,runtime / document text candidate,Check the copied exchange.
+src/contest/contact_issue.rs,33,1,runtime / document text candidate,This mode isn't supported.
+src/contest/contact_issue.rs,34,1,runtime / document text candidate,Frequency doesn't match the band.
+src/contest/contact_issue.rs,35,1,runtime / document text candidate,Outside the contest dates.
+src/contest/contact_issue.rs,36,1,runtime / document text candidate,Check the received class.
+src/contest/contact_issue.rs,37,1,runtime / document text candidate,Check the received section.
+src/contest/contact_issue.rs,38,1,runtime / document text candidate,Sent exchange doesn't match log setup.
+src/contest/contact_issue.rs,39,1,runtime / document text candidate,Outside the log's operating times.
+src/contest/contact_issue.rs,40,1,runtime / document text candidate,"CQP supports 160, 80, 40, 20, 15 and 10m."
+src/contest/contact_issue.rs,41,1,runtime / document text candidate,CW frequency is in a US phone segment.
+src/contest/contact_issue.rs,42,1,runtime / document text candidate,Use CW or phone for CQP.
+src/contest/contact_issue.rs,43,1,runtime / document text candidate,Enter a received serial greater than zero.
+src/contest/contact_issue.rs,44,1,runtime / document text candidate,Sent serial is missing.
+src/contest/contact_issue.rs,45,1,runtime / document text candidate,Check the received location code.
+src/contest/contact_issue.rs,46,1,runtime / document text candidate,CQP contacts must include a CA station.
+src/contest/contact_issue.rs,47,1,runtime / document text candidate,"Use the CA county code, not CA."
+src/contest/contact_issue.rs,48,1,runtime / document text candidate,Sent location doesn't match log setup.
+src/contest/contact_issue.rs,49,1,runtime / document text candidate,SO/SOA requires the same operator and logger.
+src/contest/contact_issue.rs,50,1,runtime / document text candidate,Operator isn't listed for this log.
+src/contest/contact_issue.rs,51,1,runtime / document text candidate,Operator callsign is missing.
+src/contest/export.rs,17,1,runtime / document text candidate,Review the log and tick “I've reviewed this log” before exporting.
+src/contest/export.rs,28,1,runtime / document text candidate,Resolve the log issues before exporting.
+src/contest/export.rs,37,1,runtime / document text candidate,"Enter a name, email and postal address to export contest files."
+src/contest/export.rs,41,1,runtime / document text candidate,Enter a valid email address.
+src/contest/export.rs,44,1,data / identifier / fragment,Name
+src/contest/export.rs,45,1,data / identifier / fragment,Email
+src/contest/export.rs,46,1,runtime / document text candidate,Postal address
+src/contest/export.rs,47,1,data / identifier / fragment,Club
+src/contest/export.rs,50,1,runtime / document text candidate,{field}: use a single line.
+src/contest/export.rs,54,1,runtime / document text candidate,{field}: Cabrillo requires ASCII characters.
+src/contest/export.rs,65,1,runtime / document text candidate,Check the participant count for this Field Day class.
+src/contest/export.rs,78,1,runtime / document text candidate,"Fix the band, mode or operator details before exporting, or mark the contact “Don't score”."
+src/contest/export.rs,93,1,data / identifier / fragment,UNKNOWN
+src/contest/export.rs,100,1,format / reference / path,"BAND	MODE	CALLSIGN	UTC
+"
+src/contest/export.rs,102,2,data / identifier / fragment,Callsign
+src/contest/export.rs,103,1,data / identifier / fragment,"{band}	{mode}	{call}	{}
+"
+src/contest/export.rs,105,1,data / identifier / fragment,field-day-dupe-sheet.tsv
+src/contest/export.rs,106,1,runtime / document text candidate,"ARRL FIELD DAY 2026 — SUMMARY WORKSHEET
+Call: {}
+Class: {}
+Section: {}
+Participants: {}
+Maximum power used: {} W
+Power source: {:?}
+Start time (UTC): {}
+Late setup (27-hour operation): {}
+QSO points: {}
+Power multiplier: {}
+Bonus points: {}
+Claimed score: {}
+
+BAND / MODE / COUNT
+"
+src/contest/export.rs,108,1,runtime / document text candidate,"{band} {mode} {count}
+"
+src/contest/export.rs,110,1,runtime / document text candidate,"
+Name: {name}
+Email: {email}
+Postal address: {address}
+Club: {club}
+Operators: {}
+Logger: {}
+"
+src/contest/export.rs,110,1,data / identifier / fragment,", "
+src/contest/export.rs,111,1,runtime / document text candidate,"
+BONUS CLAIMS — attach supporting evidence
+"
+src/contest/export.rs,113,1,runtime / document text candidate,"{} x {}: {}
+"
+src/contest/export.rs,115,1,runtime / document text candidate,"
+Enter these totals on the ARRL Field Day website. Upload the dupe sheet and bonus evidence. This worksheet isn't the official entry form. GOTA and satellite contacts aren't included.
+https://field-day.arrl.org/fdentry.php
+"
+src/contest/export.rs,116,1,data / identifier / fragment,field-day-summary.txt
+src/contest/export.rs,119,1,format / reference / path,"START-OF-LOG: 3.0
+CREATED-BY: Logger {}
+CONTEST: CA-QSO-PARTY
+CALLSIGN: {}
+CATEGORY-OPERATOR: {}
+CATEGORY-ASSISTED: {}
+CATEGORY-BAND: ALL
+CATEGORY-MODE: MIXED
+CATEGORY-POWER: {}
+CATEGORY-STATION: FIXED
+CATEGORY-TRANSMITTER: ONE
+LOCATION: {}
+CLAIMED-SCORE: {}
+OPERATORS: {}
+NAME: {}
+EMAIL: {}
+ADDRESS: {}
+CLUB: {}
+"
+src/contest/export.rs,119,1,data / identifier / fragment,CARGO_PKG_VERSION
+src/contest/export.rs,119,1,data / identifier / fragment,MS
+src/contest/export.rs,119,1,data / identifier / fragment,MULTI-OP
+src/contest/export.rs,119,1,data / identifier / fragment,SINGLE-OP
+src/contest/export.rs,119,1,data / identifier / fragment,SO
+src/contest/export.rs,119,1,data / identifier / fragment,NON-ASSISTED
+src/contest/export.rs,119,1,data / identifier / fragment,ASSISTED
+src/contest/export.rs,119,1,data / identifier / fragment,QRP
+src/contest/export.rs,119,1,data / identifier / fragment,LOW
+src/contest/export.rs,119,1,data / identifier / fragment,HIGH
+src/contest/export.rs,122,1,runtime / document text candidate,"OFFTIME: {} {}
+"
+src/contest/export.rs,123,2,runtime / document text candidate,%Y-%m-%d %H%M
+src/contest/export.rs,132,1,runtime / document text candidate,Correct the callsign for Cabrillo export. ADIF can preserve the text as entered.
+src/contest/export.rs,134,4,data / identifier / fragment,serial
+src/contest/export.rs,135,1,runtime / document text candidate,Sent serial
+src/contest/export.rs,137,1,runtime / document text candidate,Received serial
+src/contest/export.rs,138,1,data / identifier / fragment,location
+src/contest/export.rs,143,1,data / identifier / fragment,Location
+src/contest/export.rs,146,1,runtime / document text candidate,Choose a supported mode before exporting Cabrillo.
+src/contest/export.rs,152,1,data / identifier / fragment,"{}: {:5} {:2} {} {} {:13} {:6} {:4} {:13} {:6} {:4}
+"
+src/contest/export.rs,153,1,data / identifier / fragment,X-QSO
+src/contest/export.rs,153,1,data / identifier / fragment,QSO
+src/contest/export.rs,156,1,data / identifier / fragment,%Y-%m-%d
+src/contest/export.rs,157,1,data / identifier / fragment,%H%M
+src/contest/export.rs,167,1,data / identifier / fragment,"END-OF-LOG:
+"
+src/contest/export.rs,168,1,data / identifier / fragment,cqp.log
+src/contest/export.rs,171,1,data / identifier / fragment,contacts.adi
+src/contest/export.rs,172,1,data / identifier / fragment,review.txt
+src/contest/export.rs,173,1,data / identifier / fragment,engine_version
+src/contest/export.rs,173,1,data / identifier / fragment,configuration
+src/contest/export.rs,173,1,data / identifier / fragment,report
+src/contest/export.rs,173,1,data / identifier / fragment,selected_revisions
+src/contest/export.rs,173,1,data / identifier / fragment,qso_points
+src/contest/export.rs,173,1,data / identifier / fragment,multipliers
+src/contest/export.rs,173,1,data / identifier / fragment,bonus_points
+src/contest/export.rs,173,1,data / identifier / fragment,claimed_score
+src/contest/export.rs,175,1,data / identifier / fragment,manifest.json
+src/contest/export.rs,192,1,runtime / document text candidate,"{field} {value:?} does not fit the export. Use at most {max} ASCII characters, without spaces or control characters."
+src/contest/export.rs,205,1,data / identifier / fragment,\u{unit:04x}
+src/contest/export.rs,213,1,data / identifier / fragment,<{name}:{}>{value}
+src/contest/export.rs,215,1,format / reference / path,"<ADIF_VER:5>3.1.4<PROGRAMID:6>Logger<EOH>
+"
+src/contest/export.rs,218,1,data / identifier / fragment,CALL
+src/contest/export.rs,219,1,data / identifier / fragment,STATION_CALLSIGN
+src/contest/export.rs,221,1,data / identifier / fragment,QSO_DATE
+src/contest/export.rs,222,1,data / identifier / fragment,%Y%m%d
+src/contest/export.rs,225,1,data / identifier / fragment,TIME_ON
+src/contest/export.rs,226,1,data / identifier / fragment,%H%M%S
+src/contest/export.rs,229,1,data / identifier / fragment,FREQ
+src/contest/export.rs,231,1,data / identifier / fragment,{}.{:06}
+src/contest/export.rs,236,1,data / identifier / fragment,BAND
+src/contest/export.rs,238,7,data / identifier / fragment,MODE
+src/contest/export.rs,238,1,data / identifier / fragment,CW
+src/contest/export.rs,239,1,data / identifier / fragment,SSB
+src/contest/export.rs,241,2,data / identifier / fragment,FM
+src/contest/export.rs,242,2,data / identifier / fragment,AM
+src/contest/export.rs,243,2,data / identifier / fragment,RTTY
+src/contest/export.rs,244,1,data / identifier / fragment,FT8
+src/contest/export.rs,244,1,data / identifier / fragment,FT4
+src/contest/export.rs,245,1,data / identifier / fragment,MFSK
+src/contest/export.rs,246,2,data / identifier / fragment,SUBMODE
+src/contest/export.rs,248,2,data / identifier / fragment,PSK31
+src/contest/export.rs,249,1,data / identifier / fragment,PSK
+src/contest/export.rs,257,1,data / identifier / fragment,STX
+src/contest/export.rs,260,1,data / identifier / fragment,SRX
+src/contest/export.rs,263,1,data / identifier / fragment,CONTEST_ID
+src/contest/export.rs,265,1,data / identifier / fragment,ARRL-FIELD-DAY
+src/contest/export.rs,266,1,data / identifier / fragment,CA-QSO-PARTY
+src/contest/export.rs,269,1,data / identifier / fragment,APP_LOGGER_CONTACT_ID
+src/contest/export.rs,270,1,data / identifier / fragment,APP_LOGGER_SNAPSHOT
+src/contest/export.rs,271,1,data / identifier / fragment,"<EOR>
+"
+src/contest/mod.rs,11,1,data / identifier / fragment,native-2026.1
+src/contest/mod.rs,13,1,format / reference / path,https://www.arrl.org/files/file/Field-Day/2026/2026-Field-Day-Rules.pdf
+src/contest/mod.rs,14,1,format / reference / path,https://www.cqp.org/Rules.html
+src/contest/mod.rs,53,2,data / identifier / fragment,2026-04
+src/contest/mod.rs,73,2,data / identifier / fragment,2026-07-19
+src/contest/mod.rs,76,2,data / identifier / fragment,SO
+src/contest/mod.rs,78,1,data / identifier / fragment,1D
+src/contest/mod.rs,78,1,data / identifier / fragment,SCV
+src/contest/mod.rs,83,1,runtime / document text candidate,Field Day 2026
+src/contest/mod.rs,84,1,runtime / document text candidate,California QSO Party 2026
+src/contest/mod.rs,102,1,runtime / document text candidate,Only 2026 rules are available.
+src/contest/mod.rs,106,1,runtime / document text candidate,Enter a valid station callsign.
+src/contest/mod.rs,113,1,runtime / document text candidate,Enter valid operator and logger callsigns.
+src/contest/mod.rs,118,1,runtime / document text candidate,Each operator should be listed once.
+src/contest/mod.rs,122,1,runtime / document text candidate,Enter power from 1 to 1500 W.
+src/contest/mod.rs,125,1,data / identifier / fragment,Name
+src/contest/mod.rs,126,1,data / identifier / fragment,Email
+src/contest/mod.rs,127,1,runtime / document text candidate,Postal address
+src/contest/mod.rs,128,1,data / identifier / fragment,Club
+src/contest/mod.rs,131,1,runtime / document text candidate,{field}: use a single line.
+src/contest/mod.rs,135,1,runtime / document text candidate,{field}: Cabrillo requires ASCII characters.
+src/contest/mod.rs,142,1,runtime / document text candidate,"Enter a Field Day class, such as 2A."
+src/contest/mod.rs,144,3,data / identifier / fragment,DX
+src/contest/mod.rs,144,2,data / identifier / fragment,Unknown
+src/contest/mod.rs,146,1,runtime / document text candidate,Choose a valid Field Day section.
+src/contest/mod.rs,156,1,runtime / document text candidate,Class {class} allows up to {limit} W.
+src/contest/mod.rs,161,1,runtime / document text candidate,Use class E for emergency home power; class D uses mains power.
+src/contest/mod.rs,166,1,runtime / document text candidate,Class E requires emergency power.
+src/contest/mod.rs,171,2,runtime / document text candidate,"Class B allows two participants at most, including the logger."
+src/contest/mod.rs,188,1,runtime / document text candidate,Enter at least one transmitter.
+src/contest/mod.rs,192,1,data / identifier / fragment,SOA
+src/contest/mod.rs,192,7,data / identifier / fragment,MS
+src/contest/mod.rs,194,1,runtime / document text candidate,"Choose SO, SOA or MS. Only one fixed station/radio is supported."
+src/contest/mod.rs,198,3,data / identifier / fragment,CA
+src/contest/mod.rs,201,1,runtime / document text candidate,"Enter a CA county code, state, province or DX."
+src/contest/mod.rs,208,1,runtime / document text candidate,"For SO/SOA, the operator and logger must be the same person."
+src/contest/mod.rs,214,1,runtime / document text candidate,MS requires at least two operators.
+src/contest/mod.rs,223,1,data / identifier / fragment,callsign
+src/contest/mod.rs,225,4,data / identifier / fragment,class
+src/contest/mod.rs,226,4,data / identifier / fragment,section
+src/contest/mod.rs,228,5,data / identifier / fragment,location
+src/contest/mod.rs,232,1,data / identifier / fragment,{} · {}
+src/contest/mod.rs,241,1,data / identifier / fragment,logger.field-day-entry.v1
+src/contest/mod.rs,245,1,runtime / document text candidate,contest engine version
+src/contest/mod.rs,263,3,data / identifier / fragment,serial
+src/contest/mod.rs,290,3,data / identifier / fragment,PH
+src/contest/mod.rs,291,1,data / identifier / fragment,CW
+src/contest/mod.rs,292,2,data / identifier / fragment,DG
+src/contest/mod.rs,294,1,data / identifier / fragment,FM
+src/contest/mod.rs,294,1,data / identifier / fragment,AM
+src/contest/mod.rs,295,1,data / identifier / fragment,FT8
+src/contest/mod.rs,295,1,data / identifier / fragment,FT4
+src/contest/mod.rs,295,1,data / identifier / fragment,RTTY
+src/contest/mod.rs,295,1,data / identifier / fragment,PSK31
+src/contest/mod.rs,313,1,data / identifier / fragment,160m
+src/contest/mod.rs,314,2,data / identifier / fragment,80m
+src/contest/mod.rs,315,2,data / identifier / fragment,40m
+src/contest/mod.rs,316,2,data / identifier / fragment,20m
+src/contest/mod.rs,317,2,data / identifier / fragment,15m
+src/contest/mod.rs,318,2,data / identifier / fragment,10m
+src/contest/mod.rs,325,1,data / identifier / fragment,6m
+src/contest/mod.rs,326,1,data / identifier / fragment,2m
+src/contest/mod.rs,327,1,data / identifier / fragment,1.25m
+src/contest/mod.rs,328,1,data / identifier / fragment,70cm
+src/contest/mod.rs,329,1,data / identifier / fragment,33cm
+src/contest/mod.rs,330,1,data / identifier / fragment,23cm
+src/contest/mod.rs,344,1,data / identifier / fragment,ALAM
+src/contest/mod.rs,344,1,data / identifier / fragment,Alameda
+src/contest/mod.rs,345,1,data / identifier / fragment,ALPI
+src/contest/mod.rs,345,1,data / identifier / fragment,Alpine
+src/contest/mod.rs,346,1,data / identifier / fragment,AMAD
+src/contest/mod.rs,346,1,data / identifier / fragment,Amador
+src/contest/mod.rs,347,1,data / identifier / fragment,BUTT
+src/contest/mod.rs,347,1,data / identifier / fragment,Butte
+src/contest/mod.rs,348,1,data / identifier / fragment,CALA
+src/contest/mod.rs,348,1,data / identifier / fragment,Calaveras
+src/contest/mod.rs,349,1,data / identifier / fragment,COLU
+src/contest/mod.rs,349,1,data / identifier / fragment,Colusa
+src/contest/mod.rs,350,1,data / identifier / fragment,CCOS
+src/contest/mod.rs,350,1,runtime / document text candidate,Contra Costa
+src/contest/mod.rs,351,1,data / identifier / fragment,DELN
+src/contest/mod.rs,351,1,runtime / document text candidate,Del Norte
+src/contest/mod.rs,352,1,data / identifier / fragment,ELDO
+src/contest/mod.rs,352,1,runtime / document text candidate,El Dorado
+src/contest/mod.rs,353,1,data / identifier / fragment,FRES
+src/contest/mod.rs,353,1,data / identifier / fragment,Fresno
+src/contest/mod.rs,354,1,data / identifier / fragment,GLEN
+src/contest/mod.rs,354,1,data / identifier / fragment,Glenn
+src/contest/mod.rs,355,1,data / identifier / fragment,HUMB
+src/contest/mod.rs,355,1,data / identifier / fragment,Humboldt
+src/contest/mod.rs,356,1,data / identifier / fragment,IMPE
+src/contest/mod.rs,356,1,data / identifier / fragment,Imperial
+src/contest/mod.rs,357,1,data / identifier / fragment,INYO
+src/contest/mod.rs,357,1,data / identifier / fragment,Inyo
+src/contest/mod.rs,358,1,data / identifier / fragment,KERN
+src/contest/mod.rs,358,1,data / identifier / fragment,Kern
+src/contest/mod.rs,359,1,data / identifier / fragment,KING
+src/contest/mod.rs,359,1,data / identifier / fragment,Kings
+src/contest/mod.rs,360,1,data / identifier / fragment,LAKE
+src/contest/mod.rs,360,1,data / identifier / fragment,Lake
+src/contest/mod.rs,361,1,data / identifier / fragment,LASS
+src/contest/mod.rs,361,1,data / identifier / fragment,Lassen
+src/contest/mod.rs,362,1,data / identifier / fragment,LANG
+src/contest/mod.rs,362,1,runtime / document text candidate,Los Angeles
+src/contest/mod.rs,363,1,data / identifier / fragment,MADE
+src/contest/mod.rs,363,1,data / identifier / fragment,Madera
+src/contest/mod.rs,364,1,data / identifier / fragment,MARN
+src/contest/mod.rs,364,1,data / identifier / fragment,Marin
+src/contest/mod.rs,365,1,data / identifier / fragment,MARP
+src/contest/mod.rs,365,1,data / identifier / fragment,Mariposa
+src/contest/mod.rs,366,1,data / identifier / fragment,MEND
+src/contest/mod.rs,366,1,data / identifier / fragment,Mendocino
+src/contest/mod.rs,367,1,data / identifier / fragment,MERC
+src/contest/mod.rs,367,1,data / identifier / fragment,Merced
+src/contest/mod.rs,368,1,data / identifier / fragment,MODO
+src/contest/mod.rs,368,1,data / identifier / fragment,Modoc
+src/contest/mod.rs,369,1,data / identifier / fragment,MONO
+src/contest/mod.rs,369,1,data / identifier / fragment,Mono
+src/contest/mod.rs,370,1,data / identifier / fragment,MONT
+src/contest/mod.rs,370,1,data / identifier / fragment,Monterey
+src/contest/mod.rs,371,1,data / identifier / fragment,NAPA
+src/contest/mod.rs,371,1,data / identifier / fragment,Napa
+src/contest/mod.rs,372,1,data / identifier / fragment,NEVA
+src/contest/mod.rs,372,1,data / identifier / fragment,Nevada
+src/contest/mod.rs,373,1,data / identifier / fragment,ORAN
+src/contest/mod.rs,373,1,data / identifier / fragment,Orange
+src/contest/mod.rs,374,1,data / identifier / fragment,PLAC
+src/contest/mod.rs,374,1,data / identifier / fragment,Placer
+src/contest/mod.rs,375,1,data / identifier / fragment,PLUM
+src/contest/mod.rs,375,1,data / identifier / fragment,Plumas
+src/contest/mod.rs,376,1,data / identifier / fragment,RIVE
+src/contest/mod.rs,376,1,data / identifier / fragment,Riverside
+src/contest/mod.rs,377,1,data / identifier / fragment,SACR
+src/contest/mod.rs,377,1,data / identifier / fragment,Sacramento
+src/contest/mod.rs,378,1,data / identifier / fragment,SBEN
+src/contest/mod.rs,378,1,runtime / document text candidate,San Benito
+src/contest/mod.rs,379,1,data / identifier / fragment,SBER
+src/contest/mod.rs,379,1,runtime / document text candidate,San Bernardino
+src/contest/mod.rs,380,1,data / identifier / fragment,SDIE
+src/contest/mod.rs,380,1,runtime / document text candidate,San Diego
+src/contest/mod.rs,381,1,data / identifier / fragment,SFRA
+src/contest/mod.rs,381,1,runtime / document text candidate,San Francisco
+src/contest/mod.rs,382,1,data / identifier / fragment,SJOA
+src/contest/mod.rs,382,1,runtime / document text candidate,San Joaquin
+src/contest/mod.rs,383,1,data / identifier / fragment,SLUI
+src/contest/mod.rs,383,1,runtime / document text candidate,San Luis Obispo
+src/contest/mod.rs,384,1,data / identifier / fragment,SMAT
+src/contest/mod.rs,384,1,runtime / document text candidate,San Mateo
+src/contest/mod.rs,385,1,data / identifier / fragment,SBAR
+src/contest/mod.rs,385,1,runtime / document text candidate,Santa Barbara
+src/contest/mod.rs,386,1,data / identifier / fragment,SCLA
+src/contest/mod.rs,386,1,runtime / document text candidate,Santa Clara
+src/contest/mod.rs,387,1,data / identifier / fragment,SCRU
+src/contest/mod.rs,387,1,runtime / document text candidate,Santa Cruz
+src/contest/mod.rs,388,1,data / identifier / fragment,SHAS
+src/contest/mod.rs,388,1,data / identifier / fragment,Shasta
+src/contest/mod.rs,389,1,data / identifier / fragment,SIER
+src/contest/mod.rs,389,1,data / identifier / fragment,Sierra
+src/contest/mod.rs,390,1,data / identifier / fragment,SISK
+src/contest/mod.rs,390,1,data / identifier / fragment,Siskiyou
+src/contest/mod.rs,391,1,data / identifier / fragment,SOLA
+src/contest/mod.rs,391,1,data / identifier / fragment,Solano
+src/contest/mod.rs,392,1,data / identifier / fragment,SONO
+src/contest/mod.rs,392,1,data / identifier / fragment,Sonoma
+src/contest/mod.rs,393,1,data / identifier / fragment,STAN
+src/contest/mod.rs,393,1,data / identifier / fragment,Stanislaus
+src/contest/mod.rs,394,1,data / identifier / fragment,SUTT
+src/contest/mod.rs,394,1,data / identifier / fragment,Sutter
+src/contest/mod.rs,395,1,data / identifier / fragment,TEHA
+src/contest/mod.rs,395,1,data / identifier / fragment,Tehama
+src/contest/mod.rs,396,1,data / identifier / fragment,TRIN
+src/contest/mod.rs,396,1,data / identifier / fragment,Trinity
+src/contest/mod.rs,397,1,data / identifier / fragment,TULA
+src/contest/mod.rs,397,1,data / identifier / fragment,Tulare
+src/contest/mod.rs,398,1,data / identifier / fragment,TUOL
+src/contest/mod.rs,398,1,data / identifier / fragment,Tuolumne
+src/contest/mod.rs,399,1,data / identifier / fragment,VENT
+src/contest/mod.rs,399,1,data / identifier / fragment,Ventura
+src/contest/mod.rs,400,1,data / identifier / fragment,YOLO
+src/contest/mod.rs,400,1,data / identifier / fragment,Yolo
+src/contest/mod.rs,401,1,data / identifier / fragment,YUBA
+src/contest/mod.rs,401,1,data / identifier / fragment,Yuba
+src/contest/mod.rs,404,1,runtime / document text candidate,AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY AB BC MB NB NL NT NS NU ON PE QC SK YT DX
+src/contest/mod.rs,418,4,data / identifier / fragment,Option::is_none
+src/contest/mod.rs,458,1,runtime / document text candidate,No contact issues found. Check log details and bonus evidence before exporting.
+src/contest/mod.rs,464,1,data / identifier / fragment,{}{}: {}
+src/contest/mod.rs,465,1,runtime / document text candidate,Check 
+src/contest/mod.rs,465,1,runtime / document text candidate,Note · 
+src/contest/mod.rs,468,1,data / identifier / fragment,Log
+src/contest/mod.rs,586,4,data / identifier / fragment,operator
+src/contest/mod.rs,587,1,data / identifier / fragment,logger
+src/contest/mod.rs,633,1,runtime / document text candidate,Check local CW frequency limits. Only US limits are checked automatically.
+src/contest/mod.rs,650,1,runtime / document text candidate,This contact has conflicting edits.
+src/contest/mod.rs,658,1,runtime / document text candidate,Not scored by choice.
+src/contest/mod.rs,677,1,data / identifier / fragment,?
+src/contest/mod.rs,745,1,runtime / document text candidate,MS operator changed before the 10-minute minimum.
+src/contest/mod.rs,767,1,runtime / document text candidate,CQP has no bonus points. Remove these claims.
+src/contest/mod.rs,776,1,runtime / document text candidate,MS needs contacts logged by at least two operators.
+src/contest/mod.rs,800,1,runtime / document text candidate,Off-times must not overlap and must last at least 15 minutes.
+src/contest/mod.rs,808,1,runtime / document text candidate,Off-time is outside the contest dates.
+src/contest/mod.rs,819,1,runtime / document text candidate,A contact falls inside an off-time.
+src/contest/mod.rs,847,1,runtime / document text candidate,Operating time exceeds 24 hours after off-times.
+src/contest/mod.rs,865,3,data / identifier / fragment,emergency
+src/contest/mod.rs,868,1,data / identifier / fragment,ABCEF
+src/contest/mod.rs,871,2,data / identifier / fragment,media
+src/contest/mod.rs,871,9,data / identifier / fragment,ABCDEF
+src/contest/mod.rs,872,2,data / identifier / fragment,public
+src/contest/mod.rs,872,2,data / identifier / fragment,ABF
+src/contest/mod.rs,873,2,data / identifier / fragment,table
+src/contest/mod.rs,874,2,data / identifier / fragment,sm-message
+src/contest/mod.rs,875,2,data / identifier / fragment,messages
+src/contest/mod.rs,876,2,data / identifier / fragment,alternate
+src/contest/mod.rs,876,1,data / identifier / fragment,ABEF
+src/contest/mod.rs,877,2,data / identifier / fragment,bulletin
+src/contest/mod.rs,878,3,data / identifier / fragment,education
+src/contest/mod.rs,878,1,data / identifier / fragment,ADEF
+src/contest/mod.rs,879,2,data / identifier / fragment,official
+src/contest/mod.rs,880,2,data / identifier / fragment,agency
+src/contest/mod.rs,881,2,data / identifier / fragment,web
+src/contest/mod.rs,882,2,data / identifier / fragment,youth
+src/contest/mod.rs,892,3,data / identifier / fragment,social
+src/contest/mod.rs,893,2,data / identifier / fragment,safety
+src/contest/mod.rs,893,1,data / identifier / fragment,A
+src/contest/mod.rs,894,2,data / identifier / fragment,responsibility
+src/contest/mod.rs,894,1,data / identifier / fragment,BCDEF
+src/contest/mod.rs,898,1,runtime / document text candidate,Bonus {} isn't supported.
+src/contest/mod.rs,906,1,runtime / document text candidate,{label} is listed more than once.
+src/contest/mod.rs,908,1,runtime / document text candidate,{label} isn't available for this class.
+src/contest/mod.rs,910,1,runtime / document text candidate,Check the quantity for {label}: enter 1 to {cap}.
+src/contest/mod.rs,912,1,runtime / document text candidate,Add evidence for {label}.
+src/contest/mod.rs,914,1,runtime / document text candidate,Emergency power requires a source other than mains power.
+src/contest/mod.rs,919,1,runtime / document text candidate,Education activity requires at least three participants for class D/E.
+src/contest/mod.rs,921,1,runtime / document text candidate,Social media requires at least two participants.
+src/contest/mod.rs,964,1,runtime / document text candidate,Emergency power (per transmitter)
+src/contest/mod.rs,965,1,runtime / document text candidate,Media coverage
+src/contest/mod.rs,966,1,runtime / document text candidate,Public location
+src/contest/mod.rs,967,1,runtime / document text candidate,Information table
+src/contest/mod.rs,968,1,runtime / document text candidate,Message to SM / SEC
+src/contest/mod.rs,969,1,runtime / document text candidate,Messages handled (max 10)
+src/contest/mod.rs,970,1,runtime / document text candidate,Alternate power (5 contacts)
+src/contest/mod.rs,971,1,runtime / document text candidate,W1AW bulletin
+src/contest/mod.rs,972,1,runtime / document text candidate,Education activity
+src/contest/mod.rs,973,1,runtime / document text candidate,Elected official visit
+src/contest/mod.rs,974,1,runtime / document text candidate,Served agency visit
+src/contest/mod.rs,975,1,runtime / document text candidate,Online entry
+src/contest/mod.rs,976,1,runtime / document text candidate,Youth operators
+src/contest/mod.rs,977,1,runtime / document text candidate,Social media
+src/contest/mod.rs,978,1,runtime / document text candidate,Safety officer (class A)
+src/contest/mod.rs,979,1,runtime / document text candidate,Site responsibilities
+src/core/domain.rs,40,2,data / identifier / fragment,u64
+src/core/domain.rs,45,1,runtime / document text candidate,frequency must be positive and fit SQLite INTEGER
+src/core/domain.rs,61,1,runtime / document text candidate,expected decimal MHz with at most six fractional digits
+src/core/domain.rs,63,2,runtime / document text candidate,frequency overflow
+src/core/domain.rs,68,1,runtime / document text candidate,invalid MHz
+src/core/domain.rs,91,2,data / identifier / fragment,String
+src/core/domain.rs,97,1,runtime / document text candidate,band is empty
+src/core/domain.rs,118,4,data / identifier / fragment,snake_case
+src/core/domain.rs,147,4,data / identifier / fragment,std::ops::Not::not
+src/core/domain.rs,175,1,data / identifier / fragment,operation
+src/core/domain.rs,253,1,data / identifier / fragment,Option::is_none
+src/core/domain.rs,255,1,data / identifier / fragment,BTreeMap::is_empty
+src/core/domain.rs,267,2,data / identifier / fragment,kind
+src/core/resolver.rs,14,1,runtime / document text candidate,history requires exactly one creation revision
+src/core/resolver.rs,18,1,runtime / document text candidate,creation variant
+src/core/resolver.rs,23,1,runtime / document text candidate,revision contact/format mismatch
+src/core/resolver.rs,27,1,runtime / document text candidate,duplicate revision ID
+src/core/resolver.rs,31,1,runtime / document text candidate,parents must be unique and sorted by UUID bytes
+src/core/resolver.rs,36,1,runtime / document text candidate,invalid initial revision
+src/core/resolver.rs,42,1,runtime / document text candidate,multiple initial revisions
+src/core/resolver.rs,47,1,runtime / document text candidate,revision parent
+src/core/resolver.rs,57,1,runtime / document text candidate,validated child
+src/core/resolver.rs,66,1,runtime / document text candidate,cyclic or disconnected revision history
+src/core/resolver.rs,78,1,runtime / document text candidate,revision head
+src/core/session.rs,18,1,SQL / technical,SELECT id FROM people WHERE callsign=?1
+src/core/session.rs,27,1,SQL / technical,"INSERT INTO people VALUES (?1,?2)"
+src/core/session.rs,30,1,data / identifier / fragment,operator:{name}
+src/core/session.rs,38,1,SQL / technical,SELECT active_session_id FROM desktop_state WHERE singleton=1
+src/core/session.rs,53,1,SQL / technical,SELECT payload FROM sessions WHERE id=?1
+src/core/session.rs,72,1,SQL / technical,SELECT r.payload FROM report_heads h JOIN report_revisions r ON r.id=h.revision_id WHERE h.session_id=?1
+src/core/session.rs,73,1,SQL / technical,"INSERT INTO desktop_state VALUES (1,?1) ON CONFLICT(singleton) DO UPDATE SET active_session_id=excluded.active_session_id"
+src/core/session.rs,91,1,SQL / technical,"SELECT session_id,station_id,workspace_id,number FROM serial_allocations WHERE id=?1"
+src/core/session.rs,101,3,SQL / technical,SELECT payload FROM draft_workspaces WHERE id=?1
+src/core/session.rs,107,12,data / identifier / fragment,_serial_allocation
+src/core/session.rs,113,1,runtime / document text candidate,reservation is no longer the active exchange
+src/core/session.rs,122,1,SQL / technical,"SELECT COALESCE(MAX(number),0)+1 FROM serial_allocations WHERE session_id=?1 AND station_id=?2"
+src/core/session.rs,126,1,SQL / technical,"SELECT CAST(json_extract(r.payload,'$.change.snapshot.sent.serial') AS INTEGER) FROM revisions r JOIN revisions c ON c.contact_id=r.contact_id AND c.kind='create' WHERE c.session_id=?1 AND c.owner_station_id=?2 AND json_extract(r.payload,'$.change.snapshot.sent.serial')!='' AND json_extract(r.payload,'$.change.snapshot.sent.serial') NOT GLOB '*[^0-9]*' ORDER BY CAST(json_extract(r.payload,'$.change.snapshot.sent.serial') AS INTEGER) DESC LIMIT 1"
+src/core/session.rs,129,1,runtime / document text candidate,serial number space exhausted
+src/core/session.rs,132,1,SQL / technical,"INSERT INTO serial_allocations VALUES (?1,?2,?3,?4,?5,?6)"
+src/core/session.rs,146,1,runtime / document text candidate,allocate a serial only for a new exchange
+src/core/session.rs,151,1,runtime / document text candidate,abandon or complete the allocated exchange before reserving another
+src/core/session.rs,154,7,data / identifier / fragment,serial
+src/core/session.rs,180,2,SQL / technical,SELECT EXISTS(SELECT 1 FROM serial_abandons WHERE allocation_id=?1)
+src/core/session.rs,188,1,SQL / technical,"SELECT session_id,workspace_id FROM serial_allocations WHERE id=?1"
+src/core/session.rs,194,1,runtime / document text candidate,allocation/workspace membership mismatch
+src/core/session.rs,206,1,runtime / document text candidate,only the current exchange may be abandoned
+src/core/session.rs,211,1,runtime / document text candidate,abandonment must remove the serial from the workspace
+src/core/session.rs,215,1,SQL / technical,SELECT EXISTS(SELECT 1 FROM serial_uses WHERE allocation_id=?1)
+src/core/session.rs,221,1,runtime / document text candidate,a logged serial cannot be abandoned
+src/core/session.rs,225,1,SQL / technical,"INSERT INTO serial_abandons VALUES (?1,?2)"
+src/core/session.rs,246,1,SQL / technical,"SELECT session_id,payload FROM report_revisions WHERE id=?1"
+src/core/session.rs,257,1,SQL / technical,"INSERT INTO report_revisions VALUES (?1,?2,?3,?4,?5)"
+src/core/session.rs,267,1,SQL / technical,"INSERT INTO report_heads VALUES (?1,?2) ON CONFLICT(session_id) DO UPDATE SET revision_id=excluded.revision_id"
+src/core/session.rs,283,1,SQL / technical,SELECT allocation_id FROM serial_uses WHERE creation_revision_id=?1
+src/core/session.rs,291,1,runtime / document text candidate,a contact's transmitted serial allocation is immutable
+src/core/session.rs,297,3,SQL / technical,SELECT payload FROM revisions WHERE id=?1
+src/core/session.rs,303,1,runtime / document text candidate,creation has no snapshot
+src/core/session.rs,308,1,runtime / document text candidate,"cannot invent, drop or change a transmitted serial allocation"
+src/core/session.rs,317,1,SQL / technical,"SELECT session_id,station_id,number FROM serial_allocations WHERE id=?1"
+src/core/session.rs,324,1,runtime / document text candidate,serial allocation
+src/core/session.rs,339,1,runtime / document text candidate,cannot invent or change an inherited serial allocation
+src/core/session.rs,347,1,runtime / document text candidate,serial allocation does not match the transmitted exchange
+src/core/session.rs,357,1,runtime / document text candidate,abandoned serial cannot be reused
+src/core/session.rs,362,1,SQL / technical,SELECT creation_revision_id FROM serial_uses WHERE allocation_id=?1
+src/core/session.rs,370,1,runtime / document text candidate,serial already belongs to another contact
+src/core/session.rs,376,1,SQL / technical,"INSERT INTO serial_uses VALUES (?1,?2)"
+src/core/session.rs,386,1,SQL / technical,"SELECT a.id,a.session_id,a.station_id,a.workspace_id,a.number,u.creation_revision_id,EXISTS(SELECT 1 FROM serial_abandons b WHERE b.allocation_id=a.id) FROM serial_allocations a LEFT JOIN serial_uses u ON u.allocation_id=a.id"
+src/core/session.rs,404,1,runtime / document text candidate,invalid serial ledger identity
+src/core/session.rs,408,1,runtime / document text candidate,invalid serial allocation state
+src/core/session.rs,418,1,runtime / document text candidate,serial/workspace session mismatch
+src/core/session.rs,428,1,runtime / document text candidate,serial use must reference creation
+src/core/session.rs,434,1,runtime / document text candidate,serial/contact ownership mismatch
+src/core/session.rs,443,1,runtime / document text candidate,contact revision disagrees with serial ledger
+src/core/session.rs,459,1,runtime / document text candidate,issued serial lost its recoverable workspace
+src/core/session.rs,466,1,SQL / technical,"SELECT id,author_station_id,payload FROM report_revisions"
+src/core/session.rs,478,1,runtime / document text candidate,invalid report identity
+src/core/session.rs,481,1,runtime / document text candidate,noncanonical report payload
+src/core/session.rs,484,1,SQL / technical,SELECT EXISTS(SELECT 1 FROM report_heads h JOIN report_revisions r ON r.id=h.revision_id WHERE h.session_id!=r.session_id)
+src/core/session.rs,487,1,runtime / document text candidate,report head belongs to another session
+src/core/storage.rs,17,1,runtime / document text candidate,invalid data: {0}
+src/core/storage.rs,19,1,runtime / document text candidate,not found: {0}
+src/core/storage.rs,21,1,runtime / document text candidate,"unsupported schema, format, or resolver: {0}"
+src/core/storage.rs,23,1,runtime / document text candidate,immutable ID reused with different content
+src/core/storage.rs,25,1,runtime / document text candidate,request ID reused with a different command
+src/core/storage.rs,27,1,runtime / document text candidate,stale revision; current revision is {current}
+src/core/storage.rs,29,1,runtime / document text candidate,stale workspace generation; current is {current:?}
+src/core/storage.rs,31,1,runtime / document text candidate,projection mismatch for contact {0}
+src/core/storage.rs,33,1,runtime / document text candidate,database integrity error: {0}
+src/core/storage.rs,35,1,runtime / document text candidate,database is busy: {0}
+src/core/storage.rs,37,1,runtime / document text candidate,database or disk is full: {0}
+src/core/storage.rs,39,1,runtime / document text candidate,storage I/O failure: {0}
+src/core/storage.rs,41,1,runtime / document text candidate,storage error: {0}
+src/core/storage.rs,43,1,runtime / document text candidate,encoding error: {0}
+src/core/storage.rs,45,1,runtime / document text candidate,filesystem error: {0}
+src/core/storage.rs,47,1,runtime / document text candidate,logging worker queue is full; retry later
+src/core/storage.rs,49,1,runtime / document text candidate,logging worker stopped
+src/core/storage.rs,51,1,runtime / document text candidate,logging worker panicked
+src/core/storage.rs,67,1,format / reference / path,schema.sql
+src/core/storage.rs,78,1,runtime / document text candidate,payload exceeds 4 MiB
+src/core/storage.rs,91,1,data / identifier / fragment,record
+src/core/storage.rs,104,1,SQL / technical,"INSERT INTO local_journal(object_kind,object_id) VALUES (?1,?2)"
+src/core/storage.rs,111,1,runtime / document text candidate,session versions
+src/core/storage.rs,114,1,runtime / document text candidate,session name is empty
+src/core/storage.rs,120,1,runtime / document text candidate,callsign is empty
+src/core/storage.rs,129,1,runtime / document text candidate,empty semantic exchange field
+src/core/storage.rs,138,1,SQL / technical,SELECT payload FROM revisions WHERE contact_id=?1 AND kind='create'
+src/core/storage.rs,143,1,runtime / document text candidate,creation index differs from payload
+src/core/storage.rs,149,1,runtime / document text candidate,invalid creation revision
+src/core/storage.rs,154,4,data / identifier / fragment,user_version
+src/core/storage.rs,156,1,runtime / document text candidate,schema {version}; this prototype requires schema {SCHEMA_VERSION}. Start a fresh database with --database NEW_PATH; older prototype files are not converted
+src/core/storage.rs,159,1,SQL / technical,SELECT migration_sql FROM schema_migrations WHERE version=?1
+src/core/storage.rs,164,1,runtime / document text candidate,schema definition mismatch
+src/core/storage.rs,172,1,data / identifier / fragment,foreign_keys
+src/core/storage.rs,172,1,data / identifier / fragment,ON
+src/core/storage.rs,178,1,SQL / technical,SELECT count(*) FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'
+src/core/storage.rs,180,1,runtime / document text candidate,unrecognized database
+src/core/storage.rs,185,1,SQL / technical,"INSERT INTO schema_migrations VALUES (?1,?2)"
+src/core/storage.rs,194,1,SQL / technical,"INSERT INTO local_identity VALUES (1,?1)"
+src/core/storage.rs,202,2,data / identifier / fragment,journal_mode
+src/core/storage.rs,203,1,data / identifier / fragment,wal
+src/core/storage.rs,204,1,data / identifier / fragment,WAL
+src/core/storage.rs,206,1,data / identifier / fragment,synchronous
+src/core/storage.rs,206,1,data / identifier / fragment,FULL
+src/core/storage.rs,216,1,SQL / technical,SELECT payload FROM local_identity WHERE singleton=1
+src/core/storage.rs,230,5,SQL / technical,SELECT payload FROM sessions WHERE id=?1
+src/core/storage.rs,241,1,SQL / technical,"INSERT INTO sessions VALUES (?1,?2)"
+src/core/storage.rs,244,2,data / identifier / fragment,session
+src/core/storage.rs,252,1,SQL / technical,SELECT payload FROM sessions ORDER BY id
+src/core/storage.rs,259,2,SQL / technical,SELECT payload FROM contact_projection WHERE contact_id=?1
+src/core/storage.rs,274,1,SQL / technical,"SELECT payload FROM contact_projection WHERE session_id=?1 ORDER BY occurred_at DESC,contact_id"
+src/core/storage.rs,276,1,SQL / technical,"SELECT payload FROM contact_projection WHERE session_id=?1 AND deleted=0 ORDER BY occurred_at DESC,contact_id"
+src/core/storage.rs,284,1,SQL / technical,SELECT payload FROM revisions WHERE contact_id=?1 ORDER BY id
+src/core/storage.rs,296,1,SQL / technical,SELECT payload FROM draft_workspaces WHERE session_id=?1 ORDER BY id
+src/core/storage.rs,316,1,SQL / technical,"SELECT command,result FROM request_receipts WHERE request_id=?1"
+src/core/storage.rs,328,3,data / identifier / fragment,_serial_allocation
+src/core/storage.rs,331,1,runtime / document text candidate,saving a reserved serial requires an atomic workspace transition
+src/core/storage.rs,335,1,SQL / technical,SELECT workspace_id FROM serial_allocations WHERE id=?1
+src/core/storage.rs,343,1,runtime / document text candidate,contact save must consume its serial reservation workspace
+src/core/storage.rs,355,1,runtime / document text candidate,creation owner or initial revision mismatch
+src/core/storage.rs,365,1,SQL / technical,SELECT EXISTS(SELECT 1 FROM revisions WHERE contact_id=?1)
+src/core/storage.rs,432,1,runtime / document text candidate,restore requires a deletion; edit/delete requires a live contact
+src/core/storage.rs,444,1,runtime / document text candidate,workspace belongs to another session
+src/core/storage.rs,459,1,SQL / technical,SELECT EXISTS(SELECT 1 FROM revisions WHERE id=?1)
+src/core/storage.rs,472,2,SQL / technical,create
+src/core/storage.rs,476,2,data / identifier / fragment,set
+src/core/storage.rs,477,2,SQL / technical,delete
+src/core/storage.rs,480,1,SQL / technical,"INSERT INTO revisions VALUES (?1,?2,?3,?4,?5,?6)"
+src/core/storage.rs,493,1,SQL / technical,"INSERT INTO revision_parents VALUES (?1,?2,?3)"
+src/core/storage.rs,501,2,data / identifier / fragment,revision
+src/core/storage.rs,504,2,SQL / technical,SELECT payload FROM revisions WHERE contact_id=?1
+src/core/storage.rs,518,1,SQL / technical,"INSERT INTO request_receipts VALUES (?1,?2,?3)"
+src/core/storage.rs,531,1,SQL / technical,SELECT payload FROM revisions WHERE kind='create' ORDER BY contact_id
+src/core/storage.rs,534,1,SQL / technical,DELETE FROM projection_heads
+src/core/storage.rs,535,1,SQL / technical,DELETE FROM contact_projection
+src/core/storage.rs,554,1,SQL / technical,PRAGMA integrity_check
+src/core/storage.rs,555,1,data / identifier / fragment,ok
+src/core/storage.rs,559,1,SQL / technical,SELECT count(*) FROM pragma_foreign_key_check
+src/core/storage.rs,564,1,runtime / document text candidate,foreign key violations
+src/core/storage.rs,572,2,data / identifier / fragment,sessions
+src/core/storage.rs,572,3,data / identifier / fragment,id
+src/core/storage.rs,572,3,data / identifier / fragment,revisions
+src/core/storage.rs,575,1,SQL / technical,"SELECT {key},payload FROM {table}"
+src/core/storage.rs,584,1,runtime / document text candidate,invalid canonical identity in {table}
+src/core/storage.rs,588,1,data / identifier / fragment,contact_id
+src/core/storage.rs,593,1,SQL / technical,SELECT {field} FROM {table} WHERE id=?1
+src/core/storage.rs,599,1,runtime / document text candidate,{table} indexed membership differs from payload
+src/core/storage.rs,607,1,runtime / document text candidate,noncanonical revision representation
+src/core/storage.rs,612,1,SQL / technical,"SELECT kind,session_id,owner_station_id FROM revisions WHERE id=?1"
+src/core/storage.rs,631,1,runtime / document text candidate,revision creation indexes differ from payload
+src/core/storage.rs,639,1,SQL / technical,SELECT EXISTS(SELECT 1 FROM local_journal WHERE object_kind=?1 AND object_id=?2)
+src/core/storage.rs,641,1,runtime / document text candidate,missing journal entry
+src/core/storage.rs,646,1,SQL / technical,SELECT count(*) FROM local_journal j WHERE (j.object_kind='session' AND NOT EXISTS(SELECT 1 FROM sessions WHERE id=j.object_id)) OR (j.object_kind='revision' AND NOT EXISTS(SELECT 1 FROM revisions WHERE id=j.object_id))
+src/core/storage.rs,649,1,runtime / document text candidate,orphaned journal entries
+src/core/storage.rs,655,1,SQL / technical,"SELECT payload FROM revisions ORDER BY contact_id,id"
+src/core/storage.rs,671,1,SQL / technical,SELECT parent_id FROM revision_parents WHERE child_id=?1 ORDER BY parent_id
+src/core/storage.rs,684,1,runtime / document text candidate,parent edges differ from revision payload
+src/core/storage.rs,691,1,runtime / document text candidate,history identity mismatch
+src/core/storage.rs,709,1,SQL / technical,"SELECT session_id,selected_revision,deleted,occurred_at,normalized_callsign,frequency_hz,resolver_version FROM contact_projection WHERE contact_id=?1"
+src/core/storage.rs,729,1,SQL / technical,SELECT revision_id FROM projection_heads WHERE contact_id=?1 ORDER BY revision_id
+src/core/storage.rs,747,1,SQL / technical,SELECT count(*) FROM contact_projection
+src/core/storage.rs,749,1,runtime / document text candidate,extra contact projections
+src/core/storage.rs,784,1,runtime / document text candidate,workspace format
+src/core/storage.rs,792,2,runtime / document text candidate,workspace generation overflow
+src/core/storage.rs,796,1,SQL / technical,"SELECT session_id,generation FROM draft_workspaces WHERE id=?1"
+src/core/storage.rs,804,1,runtime / document text candidate,negative workspace generation
+src/core/storage.rs,815,1,runtime / document text candidate,workspace session is immutable
+src/core/storage.rs,826,1,runtime / document text candidate,workspace generation must advance by one
+src/core/storage.rs,838,1,SQL / technical,SELECT payload FROM revisions WHERE id=?1
+src/core/storage.rs,843,1,runtime / document text candidate,correction workspace membership mismatch
+src/core/storage.rs,849,1,SQL / technical,SELECT payload FROM draft_workspaces WHERE id=?1
+src/core/storage.rs,870,1,SQL / technical,SELECT EXISTS(SELECT 1 FROM serial_uses WHERE allocation_id=?1 UNION ALL SELECT 1 FROM serial_abandons WHERE allocation_id=?1)
+src/core/storage.rs,872,1,runtime / document text candidate,complete or explicitly abandon the issued serial before clearing its draft
+src/core/storage.rs,877,1,SQL / technical,"INSERT INTO draft_workspaces VALUES (?1,?2,?3,?4) ON CONFLICT(id) DO UPDATE SET generation=excluded.generation,payload=excluded.payload"
+src/core/storage.rs,883,1,SQL / technical,"INSERT INTO contact_projection VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9) ON CONFLICT(contact_id) DO UPDATE SET selected_revision=excluded.selected_revision,deleted=excluded.deleted,occurred_at=excluded.occurred_at,normalized_callsign=excluded.normalized_callsign,frequency_hz=excluded.frequency_hz,resolver_version=excluded.resolver_version,payload=excluded.payload"
+src/core/storage.rs,885,1,SQL / technical,DELETE FROM projection_heads WHERE contact_id=?1
+src/core/storage.rs,890,1,SQL / technical,"INSERT INTO projection_heads VALUES (?1,?2)"
+src/core/storage.rs,902,1,runtime / document text candidate,restore destination must not exist
+src/core/storage.rs,910,1,runtime / document text candidate,backup schema {version}; only current prototype schema {SCHEMA_VERSION} is supported
+src/core/storage.rs,915,1,data / identifier / fragment,.restore-{}
+src/core/storage.rs,928,1,SQL / technical,UPDATE local_identity SET payload=?1 WHERE singleton=1
+src/core/storage.rs,935,1,SQL / technical,PRAGMA wal_checkpoint(TRUNCATE); PRAGMA journal_mode=DELETE;
+src/core/storage.rs,959,1,data / identifier / fragment,.
+src/core/worker.rs,47,1,data / identifier / fragment,logger-sqlite
+src/core/worker.rs,109,1,data / identifier / fragment,.
+src/core/worker.rs,109,1,data / identifier / fragment,..
+src/core/worker.rs,110,1,runtime / document text candidate,invalid export filename
+src/core/worker.rs,123,1,data / identifier / fragment,manifest.json

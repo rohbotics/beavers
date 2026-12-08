@@ -1,0 +1,7 @@
+reference,name,active,entityId,locationDesc,latitude,longitude,grid
+US-0005,Test California Park,1,291,US-CA,36.0,-120.0,DM06aa
+US-0006,Test Border Preserve,1,291,"US-CA,US-NV",37.0,-119.0,DM07aa
+CA-0008,Test Canadian Park,1,1,CA-AB,51.0,-115.0,DO21aa
+US-0099,Test Inactive Park,0,291,US-CA,36.0,-120.0,DM06aa
+US-0100,"Test ""River"", Élan
+Site",1,291,US-CA,36.0,-120.0,DM06aa

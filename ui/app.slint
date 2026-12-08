@@ -1,0 +1,1368 @@
+import { ListView, ComboBox, Palette, Button, ScrollView, LineEdit, TextEdit, SpinBox, CheckBox } from "std-widgets.slint";
+
+export global Theme {
+    in-out property <bool> dark: false;
+    out property <color> ink: dark ? #edf2eb : #22312f;
+    out property <color> muted: dark ? #c0cdbf : #43534b;
+    out property <color> paper: dark ? #161e1b : #f4f3ed;
+    out property <color> line: dark ? #526358 : #dedfd5;
+    out property <color> green: dark ? #a6cf98 : #50734c;
+    out property <color> orange: dark ? #f0b084 : #964520;
+    out property <color> surface: dark ? #202b25 : #fffef9;
+    out property <color> input: dark ? #18221d : #ffffff;
+    out property <color> placeholder: dark ? #7f8e83 : #a4aba3;
+    out property <color> button: dark ? #34443a : #eeefe8;
+    out property <color> hover: dark ? #405348 : #e5e7dd;
+    out property <color> band: dark ? #29392d : #e9ecdf;
+    out property <color> unavailable: dark ? #39453c : #dedfd5;
+    out property <color> stripe: dark ? #28342c : #f5f5ee;
+    out property <color> on-accent: dark ? #162312 : #ffffff;
+}
+
+export struct ContactRow {
+    time: string,
+    call: string,
+    exchange: string,
+    frequency: string,
+    band: string,
+    mode: string,
+    review: bool,
+    duplicate: bool,
+}
+
+export struct SectionSuggestion { code: string, name: string }
+export struct ReceivedField {
+    key: string, label: string, heading: string, example: string, value: string,
+    code-lookup: bool, long-readback: bool, numeric: bool, status: string,
+}
+
+export struct BandState {
+    allowed: bool,
+    description: string,
+    extra-low: bool,
+    data: bool,
+    extra-phone: bool,
+    advanced-phone: bool,
+    general-phone: bool,
+}
+
+// Header and rows share one set of column proportions.
+component ContactCells inherits Rectangle {
+    in property <ContactRow> contact;
+    in property <bool> header: false;
+    private property <length> unit: self.width / 11;
+    background: transparent;
+    for cell in [
+        { offset: 0, span: 1.2, title: "UTC", value: root.contact.time + (root.contact.review ? " !" : root.contact.duplicate ? " D" : "") },
+        { offset: 1.2, span: 3, title: "CALLSIGN", value: root.contact.call },
+        { offset: 4.2, span: 2.5, title: "EXCHANGE", value: root.contact.exchange },
+        { offset: 6.7, span: 2, title: "MHz", value: root.contact.frequency },
+        { offset: 8.7, span: 1, title: "BAND", value: root.contact.band },
+        { offset: 9.7, span: 1.3, title: "MODE", value: root.contact.mode },
+    ]: Text {
+        x: cell.offset * root.unit;
+        width: cell.span * root.unit;
+        height: parent.height;
+        text: root.header ? cell.title : cell.value;
+        color: root.header || cell.offset >= 6.7 || cell.offset == 0 ? Theme.muted : Theme.ink;
+        font-size: root.header ? 15px : cell.offset == 1.2 ? 20px : 18px;
+        font-weight: root.header || cell.offset == 1.2 ? 600 : 400;
+        vertical-alignment: center;
+        overflow: elide;
+    }
+}
+
+component ContactList inherits Rectangle {
+    in property <[ContactRow]> contacts;
+    in property <bool> entry-enabled: true;
+    in-out property <int> selected: -1;
+    callback edit-contact(int);
+    min-height: 50px + list.min-height;
+    min-width: 0px;
+    preferred-width: 0px;
+    background: Theme.surface;
+    border-radius: 8px;
+    border-width: keyboard.has-focus ? 2px : 1px;
+    border-color: keyboard.has-focus ? Theme.green : Theme.line;
+    forward-focus: keyboard;
+
+    function select-row(index: int) {
+        if root.contacts.length == 0 { return; }
+        root.selected = max(0, min(root.contacts.length - 1, index));
+        if root.selected * 40px + list.content-y < 0px {
+            list.content-y = -root.selected * 40px;
+        } else if (root.selected + 1) * 40px + list.content-y > list.visible-height {
+            list.content-y = list.visible-height - (root.selected + 1) * 40px;
+        }
+    }
+
+    keyboard := FocusScope {
+        enabled:root.entry-enabled;
+        width: 0px;
+        focus-changed-event => {
+            if self.has-focus { root.select-row(max(0, root.selected)); }
+        }
+        key-pressed(event) => {
+            if event.text == Key.DownArrow { root.select-row(root.selected + 1); return accept; }
+            if event.text == Key.UpArrow { root.select-row(root.selected - 1); return accept; }
+            if event.text == Key.Home { root.select-row(0); return accept; }
+            if event.text == Key.End { root.select-row(root.contacts.length - 1); return accept; }
+            if event.text == Key.Return && root.selected >= 0 && root.selected < root.contacts.length {
+                root.edit-contact(root.selected);
+                return accept;
+            }
+            reject
+        }
+    }
+    VerticalLayout {
+        padding: 10px;
+        spacing: 0px;
+        Rectangle {
+            height: 30px;
+            min-width: 0px;
+            preferred-width: 0px;
+            background: transparent;
+            ContactCells { width: list.visible-width; header: true; }
+        }
+        list := ListView {
+            // Fixed-height delegates give an exact scroll range, including rows
+            // that are virtualized and have not yet been instantiated.
+            content-height: root.contacts.length * 40px;
+            vertical-stretch: 1;
+            changed visible-height => { if keyboard.has-focus { root.select-row(root.selected); } }
+            forward-focus: keyboard;
+            accessible-label: "Contacts. Arrow keys select; Enter edits.";
+            accessible-item-count: root.contacts.length;
+            accessible-delegate-focus: root.selected;
+            for row[index] in root.contacts: Rectangle {
+                height: 40px;
+                background: root.selected == index || touch.has-hover ? Theme.band : Math.mod(index, 2) == 0 ? Theme.stripe : Theme.surface;
+                border-width: root.selected == index ? 1px : 0px;
+                border-color: Theme.green;
+                accessible-role: list-item;
+                accessible-label: row.time + " " + row.call + " " + row.exchange + " " + row.frequency + " MHz " + row.band + " " + row.mode + (row.review ? " Needs review" : "") + (row.duplicate ? " Duplicate" : "");
+                accessible-item-index: index;
+                accessible-item-selectable: true;
+                accessible-item-selected: root.selected == index;
+                accessible-action-default => { if root.entry-enabled {root.selected = index; root.edit-contact(index);} }
+                ContactCells { contact: row; }
+                touch := TouchArea {
+                    enabled:root.entry-enabled;
+                    clicked => { root.selected = index; root.edit-contact(index); }
+                }
+            }
+        }
+    }
+}
+
+component Action inherits Rectangle {
+    in property <string> text;
+    in property <string> help;
+    in property <image> icon;
+    in property <length> icon-size: 22px;
+    in property <angle> icon-rotation: 0deg;
+    in property <bool> primary: false;
+    in property <bool> quiet: false;
+    in property <bool> show-label: false;
+    in property <bool> action-enabled: true;
+    opacity: root.action-enabled ? 1 : 0.5;
+    callback clicked;
+    height: 38px;
+    width: 40px;
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-action-default => { if root.action-enabled { root.clicked(); } }
+    border-radius: 6px;
+    border-width: keyboard.has-focus ? 2px : root.quiet ? 1px : 0px;
+    border-color: keyboard.has-focus ? Theme.green : Theme.line;
+    forward-focus: keyboard;
+    background: root.primary ? Theme.green : touch.has-hover ? Theme.hover : root.quiet ? transparent : Theme.button;
+    Image {
+        visible: !root.show-label;
+        source: root.icon;
+        transform-rotation: root.icon-rotation;
+        animate transform-rotation { duration: 200ms; easing: ease-in-out; }
+        width: root.icon-size; height: root.icon-size;
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        colorize: root.primary ? Theme.on-accent : root.quiet ? Theme.muted : Theme.ink;
+    }
+    Text {
+        visible: root.show-label;
+        text: root.text;
+        overflow: elide;
+        color: root.primary ? Theme.on-accent : Theme.ink;
+        font-size: 15px;
+        font-weight: 600;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    Tooltip { text: @markdown("\{root.help == "" ? root.text : root.help}"); }
+    keyboard := FocusScope {
+        enabled: root.action-enabled;
+        key-pressed(event) => {
+            if (event.text == " " || event.text == "\n") {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
+    touch := TouchArea { enabled: root.action-enabled; clicked => { keyboard.focus(); root.clicked(); } }
+}
+
+component Label inherits Text {
+    color: Theme.muted;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+component ContactInput inherits Rectangle {
+    in-out property <string> text <=> input.text;
+    in property <string> placeholder-text;
+    in property <string> input-label;
+    in property <bool> entry-enabled: true;
+    in property <bool> numeric: false;
+    in property <length> font-size: 44px;
+    callback edited;
+    callback accepted;
+    callback key-pressed(KeyEvent) -> EventResult;
+    out property <bool> has-input-focus: input.has-focus;
+    height: 72px;
+    min-width: 0px;
+    preferred-width: 0px;
+    background: Theme.input;
+    border-radius: 6px;
+    border-width: input.has-focus ? 2px : 1px;
+    border-color: input.has-focus ? Theme.green : Theme.line;
+    forward-focus: input;
+    clip: true;
+    Text {
+        x: 14px; width: parent.width - 28px; height: parent.height;
+        text: input.text == "" ? root.placeholder-text : "";
+        font-size: root.font-size;
+        font-weight: 600;
+        color: Theme.placeholder;
+        vertical-alignment: center;
+    }
+    input := TextInput {
+        x: 14px; width: parent.width - 28px; height: parent.height;
+        single-line: true;
+        read-only: !root.entry-enabled;
+        accessible-label: root.input-label;
+        input-type: root.numeric ? InputType.number : InputType.text;
+        font-size: root.font-size;
+        font-weight: 600;
+        color: Theme.ink;
+        selection-background-color: Theme.green;
+        selection-foreground-color: Theme.on-accent;
+        vertical-alignment: center;
+        edited => { if root.entry-enabled { root.edited(); } }
+        accepted => { if root.entry-enabled { root.accepted(); } }
+        key-pressed(event) => { if !root.entry-enabled { return accept; } return root.key-pressed(event); }
+    }
+}
+
+component FrequencyEditor inherits Rectangle {
+    in property <string> value;
+    in property <bool> entry-enabled: true;
+    private property <bool> active: false;
+    callback apply(string) -> bool;
+    callback finished;
+    width: 150px;
+    height: 32px;
+    background: root.active ? Theme.input : touch.has-hover ? Theme.hover : transparent;
+    border-radius: 4px;
+    border-width: input.has-focus || keyboard.has-focus ? 1px : 0px;
+    border-color: Theme.green;
+    forward-focus: keyboard;
+
+    function begin-edit() {
+        if !root.entry-enabled {return;}
+        input.text = root.value;
+        root.active = true;
+        input.focus();
+        input.select-all();
+    }
+    Text {
+        visible: !root.active;
+        text: root.value + " MHz";
+        color: Theme.ink;
+        font-weight: 600;
+        vertical-alignment: center;
+    }
+    keyboard := FocusScope {
+        enabled: !root.active && root.entry-enabled;
+        accessible-role: button;
+        accessible-label: "Edit frequency";
+        accessible-action-default => { root.begin-edit(); }
+        key-pressed(event) => {
+            if event.text == Key.Return || event.text == Key.Space {
+                root.begin-edit();
+                return accept;
+            }
+            reject
+        }
+    }
+    touch := TouchArea {
+        visible: !root.active;
+        mouse-cursor: pointer;
+        clicked => { root.begin-edit(); }
+    }
+    input := TextInput {
+        visible: root.active;
+        single-line: true;
+        color: Theme.ink;
+        font-weight: 600;
+        vertical-alignment: center;
+        accessible-label: "Frequency in MHz";
+        accepted => {
+            if root.apply(self.text) {
+                root.active = false;
+                root.finished();
+            } else {
+                self.select-all();
+            }
+        }
+        key-pressed(event) => {
+            if event.text == Key.Escape {
+                root.active = false;
+                root.finished();
+                return accept;
+            }
+            reject
+        }
+        changed has-focus => {
+            if !self.has-focus { root.active = false; }
+        }
+    }
+    Tooltip { text: @markdown("Frequency in MHz · Enter to save · Esc to cancel"); }
+}
+
+component BandSegment inherits Rectangle {
+    min-width: 0px;
+    preferred-width: 0px;
+    in property <bool> allowed;
+    in property <string> label;
+    background: root.allowed ? Theme.green : Theme.unavailable;
+    Text {
+        text: root.label;
+        color: root.allowed ? Theme.on-accent : Theme.muted;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        font-size: 14px;
+    }
+}
+
+export struct BonusRow { code: string, label: string, help: string, quantity: int, evidence: string }
+export struct ParkResult {reference:string,name:string,location:string,active:bool}
+component SetupLineEdit inherits LineEdit {
+    height: 30px;
+    width: 300px;
+}
+
+component SetupPanel inherits Rectangle {
+    in property <[ParkResult]> park-results;
+    in property <[string]> park-regions;
+    in-out property <int> park-region-index;
+    in property <string> park-description;
+    in property <string> catalog-status;
+    in property <string> catalog-message;
+    in property <bool> catalog-busy;
+    in property <bool> catalog-ready;
+    callback search-parks;
+    callback choose-park(int);
+    callback choose-region(int);
+    callback refresh-parks;
+    in-out property <int> contest-index: 3;
+    in-out property <string> station-call;
+    in-out property <string> log-name;
+    in-out property <string> category: "1D";
+    in-out property <string> location;
+    in-out property <string> operators;
+    in-out property <string> logger-call;
+    in-out property <string> station-region;
+    in-out property <string> full-name;
+    in-out property <string> email;
+    in-out property <string> address;
+    in-out property <string> club;
+    in-out property <int> power: 100;
+    in-out property <int> power-source;
+    in-out property <bool> late-setup;
+    in-out property <string> start-utc: "2026-06-27 18:00";
+    in property <string> message;
+    in property <bool> busy;
+    callback create;
+    callback cancel;
+    background: Theme.surface;
+    border-radius: 12px;
+    border-width: 1px;
+    border-color: Theme.line;
+    drop-shadow-blur: 24px;
+    drop-shadow-offset-y: 8px;
+    drop-shadow-color: #00000040;
+    accessible-role: groupbox;
+    accessible-label: "New log";
+    changed visible => { if self.visible { name-entry.focus(); } }
+    FocusScope {
+        width: parent.width; height: parent.height;
+        forward-focus: name-entry;
+        key-pressed(event) => {
+            if event.text == Key.Escape {
+                if !root.busy { root.cancel(); }
+                return accept;
+            }
+            reject
+        }
+        VerticalLayout {
+            padding: 24px; spacing: 12px;
+            HorizontalLayout {
+                height: 40px; spacing: 12px;
+                Text { text: "New log"; color: Theme.ink; font-size: 24px; font-weight: 600; vertical-alignment: center; horizontal-stretch: 1; }
+                if root.contest-index != 3: Label { text: root.contest-index==2 ? "POTA · Nov 2026 rules" : "2026 rules"; color: Theme.green; vertical-alignment: center; }
+                Action { text: "Close setup"; icon: @image-url("icons/close.svg"); width: 32px; height: 32px; quiet: true; action-enabled: !root.busy; clicked => root.cancel(); }
+            }
+            Rectangle { height: 1px; background: Theme.line; }
+            Text { text: "Choose an activity and enter your station details."; color: Theme.muted; wrap: word-wrap; }
+            ScrollView {
+                min-height: 0px;
+                horizontal-scrollbar-policy: always-off;
+                VerticalLayout {
+                    spacing: 8px;
+                    HorizontalLayout {
+                        Label { text: "Activity"; width: 170px; vertical-alignment: center; }
+                        ComboBox {
+                            height: 30px;
+                            width: 300px;
+                            model: ["General logging", "ARRL Field Day", "California QSO Party", "POTA activation"];
+                            current-index: root.contest-index == 3 ? 0 : root.contest-index + 1;
+                            selected(value) => {
+                                root.contest-index = self.current-index == 0 ? 3 : self.current-index - 1;
+                                root.category = root.contest-index == 0 ? "1D" : root.contest-index == 1 ? "SO" : "ACTIVATOR";
+                                root.location = root.contest-index == 0 ? "SCV" : root.contest-index == 1 ? "SCLA" : "";
+                                root.start-utc = root.contest-index == 0 ? "2026-06-27 18:00" : "2026-10-03 16:00";
+                                if root.contest-index == 2 { root.search-parks(); }
+                            }
+                        }
+                        Rectangle { horizontal-stretch: 1; }
+                    }
+                    HorizontalLayout {
+                        Label { text: "Log name"; width: 170px; vertical-alignment: center; }
+                        name-entry := SetupLineEdit {
+                            text <=> root.log-name;
+                            accessible-label: "Log name";
+                            placeholder-text: root.contest-index == 3 ? "Home log" : "Use activity and callsign";
+                        }
+                        Rectangle { horizontal-stretch: 1; }
+                    }
+                    HorizontalLayout {
+                        Label { text: "Station callsign"; width: 170px; vertical-alignment: center; }
+                        SetupLineEdit {
+                            text <=> root.station-call;
+                            accessible-label: "Station callsign";
+                        }
+                        Rectangle { horizontal-stretch: 1; }
+                    }
+                    if root.contest-index < 2: HorizontalLayout { Label { text: root.contest-index == 0 ? "Class" : "Category"; width: 170px; } SetupLineEdit { text <=> root.category; placeholder-text: root.contest-index == 0 ? "2A" : "SO, SOA or MS"; accessible-label: "Category"; } }
+                    if root.contest-index==2: HorizontalLayout {height:32px;spacing:12px;
+                        Text {text:root.catalog-status;color:Theme.muted;vertical-alignment:center;horizontal-stretch:1;}
+                        Action {width:160px;height:32px;text:root.catalog-busy ? "Downloading…" : root.catalog-ready ? "Update park list" : "Download park list";show-label:true;quiet:true;action-enabled:!root.busy && !root.catalog-busy;clicked=>root.refresh-parks();}
+                    }
+                    if root.contest-index==2 && root.catalog-message!="": Text {text:root.catalog-message;color:Theme.orange;wrap:word-wrap;}
+                    HorizontalLayout { Label { text: root.contest-index == 0 ? "Section" : root.contest-index==2 ? "Park" : "Location"; width: 170px; vertical-alignment: center; }
+                        SetupLineEdit {
+                            text <=> root.location; placeholder-text: root.contest-index == 0 ? "SCV" : root.contest-index==1 ? "SCLA, OR, BC or DX" : root.contest-index==2 ? "Reference or park name" : "Optional station location"; accessible-label: root.contest-index==2 ? "Park search" : "Station location";
+                            edited=>{if root.contest-index==2 {root.search-parks();}}
+                            accepted=>{if root.contest-index==2 {root.choose-park(0);}}
+                        }
+                        Rectangle { horizontal-stretch: 1; }
+                    }
+                    if root.contest-index==2: VerticalLayout {spacing:4px;
+                        for park[index] in root.park-results: Action {
+                            height:32px;width:root.width - 48px;show-label:true;quiet:true;
+                            text:park.reference+" · "+park.name+" · "+park.location+(park.active ? "" : " · Inactive");
+                            action-enabled:!root.busy && park.active;clicked=>root.choose-park(index);
+                        }
+                        if root.park-description!="": Text {text:root.park-description;color:Theme.green;wrap:word-wrap;}
+                    }
+
+                    if root.contest-index != 3: Text { text: root.contest-index == 0 ? "Class: transmitter count followed by A–F. Section: ARRL/RAC section code." : root.contest-index==2 ? "One park and operating location per log. Park selection works offline after downloading the list." : "Fixed station only. SO/SOA: one person operates and logs. MS: at least two transmitting operators. Location: 4-letter CA county code, state, province or DX."; color: Theme.muted; wrap: word-wrap; }
+                    if root.contest-index==2: HorizontalLayout {Label {text:"State/province";width:170px;}
+                        if root.park-regions.length>2: ComboBox {model:root.park-regions;current-index <=> root.park-region-index;accessible-label:"Park operating location";selected(value)=>root.choose-region(root.park-region-index);}
+                        if root.park-regions.length<=2: SetupLineEdit {text <=> root.station-region;placeholder-text:"CA (optional when not listed)";accessible-label:"Station state/province";}
+                    }
+
+                    if root.contest-index != 3: HorizontalLayout { Label { text: "Operators"; width: 170px; } SetupLineEdit { text <=> root.operators; placeholder-text: "Callsigns, separated by commas"; accessible-label: "Operator callsigns"; } }
+                    if root.contest-index != 3: HorizontalLayout { Label { text: "Logger callsign"; width: 170px; } SetupLineEdit { text <=> root.logger-call; accessible-label: "Logger callsign"; } }
+                    if root.contest-index<2: HorizontalLayout { Label { text: "Maximum power (W)"; width: 170px; } SpinBox { value <=> root.power; minimum: 1; maximum: 1500; } ComboBox {model: ["Mains power", "Generator / vehicle battery", "Battery / renewable"];current-index <=> root.power-source;} }
+                    if root.contest-index<2: Text { text: "Enter the maximum power used during the whole operation." + (root.contest-index == 0 && root.power-source == 2 ? " Battery / renewable must not be charged by a vehicle." : ""); color: Theme.muted; wrap: word-wrap; }
+                    if root.contest-index == 0: HorizontalLayout { Label {text: "Start time (UTC)";width:170px;} SetupLineEdit { text <=> root.start-utc; } CheckBox {width: 20px; accessible-label: "Setup began after 18:00 UTC on June 27";checked <=> root.late-setup;} Label {text: "Setup began after 18:00 UTC on June 27";} }
+                    if root.contest-index == 0: Text { text: "Fixed station only. Late setup allows up to 27 hours of operation; otherwise, up to 24 hours."; color: Theme.muted; wrap: word-wrap; }
+                    if root.contest-index<2: VerticalLayout {spacing:8px;
+                    Text { text: "Export details (optional)"; color: Theme.ink; font-weight: 600; }
+                    HorizontalLayout { Label {text:"Name";width:170px;} SetupLineEdit {text <=> root.full-name;accessible-label:"Submission name";} }
+                    HorizontalLayout { Label {text:"Email";width:170px;} SetupLineEdit {text <=> root.email;accessible-label:"Submission email";} }
+                    HorizontalLayout { Label {text:"Postal address";width:170px;} SetupLineEdit {text <=> root.address;accessible-label:"Submission address";} }
+                    HorizontalLayout { Label {text:"Club (optional)";width:170px;} SetupLineEdit {text <=> root.club;} }
+                    }
+                    if root.contest-index != 3: Text { text: root.contest-index == 0 ? "Phone: 1 point. CW/data: 2. Power limit: 100 W for D/E/F, 500 W for A/B/C. Add bonuses in Review." : root.contest-index==2 ? "No required exchange or serial. Log callsign, frequency and mode; reports and other park references are optional. Export ADIF even with fewer than 10 contacts." : "CW/phone: 3 points. CA stations send a county code; others send a state, province or DX.";color:Theme.muted;wrap:word-wrap; }
+                }
+            }
+            if root.message != "": Text { text: root.message; color: Theme.orange; wrap: word-wrap; }
+            Rectangle { height: 1px; background: Theme.line; }
+            HorizontalLayout {
+                height: 36px; spacing: 12px;
+                Rectangle { horizontal-stretch: 1; background: transparent; }
+                Action { text: "Cancel"; width: 100px; height: 36px; show-label: true; quiet: true; action-enabled: !root.busy; clicked => root.cancel(); }
+                Action { text: root.busy ? "Creating…" : "Create log"; width: 160px; height: 36px; show-label: true; primary: true; action-enabled: !root.busy; clicked => root.create(); }
+            }
+        }
+    }
+}
+component ReviewPanel inherits Rectangle {
+    in property <string> summary;
+    in property <string> issues;
+    in property <string> message;
+    in property <bool> field-day;
+    in property <bool> activation;
+    in property <bool> busy;
+    in property <[BonusRow]> bonuses;
+    in-out property <int> participants: 1;
+    in-out property <bool> attested;
+    in-out property <string> off-times;
+    in-out property <string> full-name;
+    in-out property <string> email;
+    in-out property <string> address;
+    in-out property <string> club;
+    callback bonus-changed(int,int,string);
+    callback save;
+    callback export-submission;
+    callback export-archive;
+    callback next-issue;
+    callback close;
+    background: Theme.surface;
+    border-radius: 12px;
+    border-width: 1px;
+    border-color: Theme.line;
+    drop-shadow-blur: 24px;
+    drop-shadow-offset-y: 8px;
+    drop-shadow-color: #00000040;
+    accessible-role: groupbox;
+    accessible-label: "Review & export dialog";
+    changed visible => { if self.visible { review-focus.focus(); } }
+    review-focus := FocusScope {
+        width: parent.width; height: parent.height;
+        forward-focus: review-close;
+        key-pressed(event) => {
+            if event.text == Key.Escape {
+                if !root.busy { root.close(); }
+                return accept;
+            }
+            reject
+        }
+        VerticalLayout {
+            padding: 24px; spacing: 12px;
+            HorizontalLayout {
+                height: 40px; spacing: 12px;
+                Text {text:"Review & export";font-size:24px;color:Theme.ink;font-weight:600;vertical-alignment:center;horizontal-stretch:1;}
+                review-close := Action {text:"Close review";icon:@image-url("icons/close.svg");width:32px;height:32px;quiet:true;action-enabled:!root.busy;clicked=>root.close();}
+            }
+            Rectangle {height:1px;background:Theme.line;}
+            Text {text:root.summary;color:Theme.ink;font-size:18px;wrap:word-wrap;}
+            ScrollView {
+                min-height:0px;
+                horizontal-scrollbar-policy:always-off;
+                VerticalLayout {
+                    spacing:8px;
+                    if !root.activation: VerticalLayout {spacing:8px;
+                    HorizontalLayout {
+                        VerticalLayout {Label {text:"Name";} review-name := LineEdit {text <=> root.full-name;accessible-label:"Name for contest entry";enabled:!root.busy;} }
+                        VerticalLayout {Label {text:"Email";} LineEdit {text <=> root.email;accessible-label:"Email";enabled:!root.busy;} }
+                    }
+                    HorizontalLayout {
+                        VerticalLayout {Label {text:"Postal address";} LineEdit {text <=> root.address;accessible-label:"Postal address";enabled:!root.busy;} }
+                        VerticalLayout {Label {text:"Club (optional)";} LineEdit {text <=> root.club;accessible-label:"Club (optional)";enabled:!root.busy;} }
+                    }
+                    }
+                    TextEdit {accessible-label:"Contact review issues";text:root.issues;read-only:true;min-height:80px;preferred-height:110px;max-height:110px;}
+                    Button {text:"Review next contact";enabled:!root.busy;clicked=>root.next-issue();}
+                    if root.field-day: HorizontalLayout {Label {text:"Total participants"; Tooltip {text:@markdown("Include operators, loggers and visitors.");} }SpinBox {minimum:1;maximum:10000;value <=> root.participants;enabled:!root.busy;} }
+                    if root.field-day: VerticalLayout {
+                            spacing:6px;
+                            for bonus[index] in root.bonuses: HorizontalLayout {
+                                Text { vertical-stretch: 0;text:bonus.label;Tooltip {text:@markdown("\{bonus.help}");}width:240px;wrap:word-wrap;color:Theme.ink;vertical-alignment:center;}
+                                SpinBox {minimum:0;maximum:10000;enabled:!root.busy;value:bonus.quantity;edited(value)=>root.bonus-changed(index,value,bonus.evidence);}
+                                LineEdit {enabled:!root.busy;text:bonus.evidence;placeholder-text:"Evidence file or note";edited(value)=>root.bonus-changed(index,bonus.quantity,value);}
+                            }
+                    }
+                    if !root.field-day && !root.activation: VerticalLayout {
+                        alignment: start;
+                        Text { vertical-stretch: 0;text:"Off-times (UTC), one per line. Each must last at least 15 minutes.";color:Theme.muted;wrap:word-wrap;}
+                        Text { vertical-stretch: 0;text:"Example: 2026-10-03 23:00 / 2026-10-04 00:00";color:Theme.muted;wrap:word-wrap;}
+                        TextEdit {accessible-label:"Off-times (UTC)";read-only:root.busy;text <=> root.off-times;min-height:100px;preferred-height:100px;max-height:140px;}
+                    }
+                    Text { vertical-stretch: 0;text:root.activation ? "Check callsigns, operators, dates and park references. Duplicate entries are retained. Progress is an estimate; POTA determines credit on upload." : "Check exchanges, excluded contacts, times, category and bonus evidence. Keep incomplete contacts in the log.";color:Theme.muted;wrap:word-wrap;}
+                    Text { vertical-stretch: 0;text:root.activation ? "Exports activation ADIF for upload at pota.app. You can upload fewer than 10 contacts. Raw archive includes excluded/incomplete records." : root.field-day ? "Exports a summary, dupe sheet, ADIF and review notes. Submit through the ARRL website with your bonus evidence." : "Exports Cabrillo, ADIF and review notes. Upload the Cabrillo file to CQP."; Tooltip {text:@markdown("CQP county-line contacts export one QSO per county with the same serial. CW checks use US phone segments (except 160m); verify local limits. GOTA and satellite stations are not supported.");} color:Theme.muted;wrap:word-wrap;}
+                }
+            }
+            if root.message != "": Text {text:root.message;color:Theme.orange;wrap:word-wrap;}
+            Rectangle {height:1px;background:Theme.line;}
+            HorizontalLayout {
+                height:24px;spacing:8px;
+                CheckBox {width:20px;accessible-label:"I've reviewed this log.";checked <=> root.attested;enabled:!root.busy;}
+                Text {text:"I've reviewed this log.";color:Theme.ink;vertical-alignment:center;
+                    TouchArea {enabled:!root.busy;clicked=>{root.attested=!root.attested;}}
+                }
+                Rectangle {horizontal-stretch:1;background:transparent;}
+            }
+            HorizontalLayout {
+                height:36px;spacing:12px;
+                Action {text:"Close";show-label:true;quiet:true;width:80px;height:36px;action-enabled:!root.busy;clicked=>root.close();}
+                Rectangle {horizontal-stretch:1;background:transparent;}
+                Action {text:"Save review";show-label:true;quiet:true;width:120px;height:36px;action-enabled:!root.busy;clicked=>root.save();}
+                Action {text:root.activation ? "Export raw archive" : "Export ADIF & notes";show-label:true;quiet:true;width:172px;height:36px;action-enabled:!root.busy;clicked=>root.export-archive();}
+                Action {text:root.activation ? "Export POTA ADIF" : "Export contest files";show-label:true;primary:true;width:172px;height:36px;action-enabled:!root.busy && root.attested;clicked=>root.export-submission();}
+            }
+        }
+    }
+}
+
+export component OperatorWindow inherits Window {
+    icon: @image-url("icons/logger.png");
+    title: "Beavers · operator display";
+    width: 720px;
+    height: 560px;
+    background: #22312f;
+    in property <string> call;
+    in property <string> exchange;
+    in property <string> frequency;
+    in property <string> mode;
+    in property <string> status;
+    in property <string> cue;
+    in property <string> sent-exchange;
+    in property <string> sent-readback;
+    in property <string> contest-label;
+    VerticalLayout {
+        padding: 36px;
+        spacing: 22px;
+        Text { vertical-stretch: 0; text: root.contest-label; color: #acbaab; font-size: 12px; }
+        Text { vertical-stretch: 0; text: root.frequency + " MHz · " + root.mode; color: #d9dfd2; font-size: 22px; }
+        Text { vertical-stretch: 0; text: root.call == "" ? "—" : root.call; color: #f4f3ed; font-size: 64px; font-weight: 700; }
+        Text { vertical-stretch: 0; text: root.exchange == "" ? "—" : root.exchange; color: #f4f3ed; font-size: 44px; font-weight: 600; }
+        VerticalLayout {
+            spacing: 4px;
+            Text { vertical-stretch: 0; text: "SEND  " + root.sent-exchange; color: #d9dfd2; font-size: 26px; }
+            Text { vertical-stretch: 0; text: root.sent-readback; color: #f4f3ed; font-size: 24px; }
+        }
+        Text { vertical-stretch: 0; text: root.status; color: #e8bf80; font-size: 20px; wrap: word-wrap; }
+        if root.cue != "": Text { vertical-stretch: 0; text: root.cue; color: #e8bf80; font-size: 20px; wrap: word-wrap; }
+    }
+}
+
+export component AppWindow inherits Window {
+    icon: @image-url("icons/logger.png");
+    init => { Palette.color-scheme = ColorScheme.light; }
+    title: "Beavers · " + root.session-name;
+    in property <string> session-name: "Field Day";
+    in property <bool> serial-contest;
+    in property <bool> pota-activation;
+    in property <bool> general-log;
+    in property <bool> configured;
+    in property <string> contest-label: "Field Day";
+    in property <string> score-summary;
+    in property <string> review-summary;
+    in property <string> current-band: "20m";
+    in property <[string]> sessions;
+    in-out property <int> session-index;
+    callback switch-session(int);
+    callback create-session;
+    callback show-review;
+    callback review-next;
+    callback save-review(int);
+    callback bonus-changed(int,int,string);
+    in-out property <bool> setup-visible;
+    in-out property <string> setup-message;
+    callback close-setup;
+    changed setup-visible => {
+        if root.setup-visible { root.section-menu-open = false; root.setup-message = ""; }
+        else { call-input.focus(); }
+    }
+    in property <string> setup-selected-park;
+    in property <[ParkResult]> setup-park-results <=> setup.park-results;
+    in property <[string]> setup-park-regions <=> setup.park-regions;
+    in-out property <int> setup-park-region-index <=> setup.park-region-index;
+    in property <string> setup-park-description <=> setup.park-description;
+    in property <string> park-catalog-status <=> setup.catalog-status;
+    in property <string> park-catalog-message <=> setup.catalog-message;
+    in property <bool> park-catalog-busy <=> setup.catalog-busy;
+    in property <bool> park-catalog-ready <=> setup.catalog-ready;
+    callback search-parks;
+    callback choose-park(int);
+    callback choose-park-region(int);
+    callback refresh-parks;
+    in-out property <int> setup-contest <=> setup.contest-index;
+    in-out property <string> setup-log-name <=> setup.log-name;
+    in-out property <string> setup-call <=> setup.station-call;
+    in-out property <string> setup-category <=> setup.category;
+    in-out property <string> setup-location <=> setup.location;
+    in-out property <string> setup-region <=> setup.station-region;
+    in-out property <string> setup-operators <=> setup.operators;
+    in-out property <string> setup-logger <=> setup.logger-call;
+    in-out property <string> setup-name <=> setup.full-name;
+    in-out property <string> setup-email <=> setup.email;
+    in-out property <string> setup-address <=> setup.address;
+    in-out property <string> setup-club <=> setup.club;
+    in-out property <int> setup-power <=> setup.power;
+    in-out property <int> setup-source <=> setup.power-source;
+    in-out property <bool> setup-late <=> setup.late-setup;
+    in-out property <string> setup-start <=> setup.start-utc;
+    in property <bool> draft-enabled: root.entry-enabled;
+    callback storage-completed();
+    in property <bool> score-pending;
+    in-out property <bool> review-visible;
+    changed review-visible => {if !root.review-visible {call-input.focus();}}
+    in-out property <int> review-participants <=> review.participants;
+    in-out property <bool> review-attested <=> review.attested;
+    in-out property <string> review-off-times <=> review.off-times;
+    in-out property <string> review-name <=> review.full-name;
+    in-out property <string> review-email <=> review.email;
+    in-out property <string> review-address <=> review.address;
+    in-out property <string> review-club <=> review.club;
+    in property <[BonusRow]> review-bonuses;
+    in property <string> review-issues;
+    in-out property <bool> details-visible;
+    private property <length> details-height: (root.configured ? 40px : 0px) + 80px + (root.editing ? 40px : 0px) + (root.pota-activation ? 40px : 0px);
+    in-out property <string> notes;
+    in-out property <bool> uncertain;
+    in-out property <bool> excluded;
+    private property <angle> swap-rotation: 0deg;
+    in-out property <string> sent-report;
+    in-out property <string> operator-call;
+    in-out property <string> logger-call;
+    in-out property <string> correction-utc;
+    in-out property <string> correction-frequency;
+    in-out property <int> correction-mode;
+
+    in property <string> station-call: "Not set";
+    in property <string> sent-exchange: "Not set";
+    in property <string> sent-readback;
+    in property <bool> storage-busy;
+    in property <bool> entry-enabled: true;
+    in property <bool> retry-available;
+    in-out property <int> selected-contact: -1;
+    callback retry-save;
+    callback backup-log;
+    in property <bool> backup-busy;
+    preferred-width: 1320px;
+    preferred-height: 850px;
+    min-width: 1120px;
+    min-height: 780px;
+    background: Theme.paper;
+    default-font-family: "sans-serif";
+    default-font-size: 16px;
+    forward-focus: call-input;
+    in-out property <string> callsign;
+    in property <[ReceivedField]> received-fields;
+    in property <bool> required-exchange;
+    in property <string> exchange;
+    in property <float> tuning: 250;
+    in-out property <int> mode-index: 0;
+    out property <string> mode: root.mode-index == 0 ? "USB" : root.mode-index == 1 ? "CW" : root.mode-index == 2 ? "Data" : root.mode-index == 3 ? "LSB" : root.mode-index == 4 ? "FM" : root.mode-index == 5 ? "AM" : root.mode-index == 6 ? "FT8" : root.mode-index == 7 ? "FT4" : root.mode-index == 8 ? "RTTY" : "PSK31";
+    private property <int> license-index: 2;
+    private property <BandState> band-state: root.band-privileges(root.license-index, root.mode-index, root.tuning);
+    in property <string> edit-frequency;
+    in property <string> edit-mode;
+    in-out property <bool> running: true;
+    in property <string> utc;
+    in property <string> local-time;
+    in property <string> frequency: "14.250";
+    in property <string> status: "";
+    in property <string> entry-message;
+    private property <string> contact-warning: root.entry-message != "" ? root.entry-message : ((root.uncertain ? "Uncertain exchange  " : "") + (root.excluded ? (root.pota-activation ? "Excluded from upload" : "Not scored") : ""));
+    in property <string> storage-message;
+    in-out property <string> notification;
+    in property <string> cue;
+    in property <bool> duplicate;
+    in property <bool> editing;
+    in property <string> deleted-call;
+    in property <int> count;
+    in property <[ContactRow]> contacts;
+    callback draft-changed;
+    callback submit;
+    callback clear-draft;
+    callback edit-contact(int);
+    callback delete-contact;
+    callback undo-delete;
+    callback show-operator;
+    callback set-cue(string);
+    callback change-frequency(string) -> bool;
+    pure callback phonetics(string) -> string;
+    pure callback exchange-readback(string, string) -> string;
+    pure callback exchange-suggestions(string, string) -> [SectionSuggestion];
+    pure callback unconfirmed-field() -> int;
+    callback received-edited(int, string);
+    private property <int> field-focus-index: -1;
+    private property <int> field-focus-request: 0;
+    private property <bool> open-suggestions-on-focus: false;
+    private property <int> suggestion-field: -1;
+    private property <[SectionSuggestion]> section-matches;
+    private property <string> suggestions-label;
+    private property <length> suggestions-x;
+    private property <length> suggestions-y;
+    private property <length> suggestions-width;
+    private property <int> section-selection: 0;
+    private property <bool> section-menu-open: false;
+
+    function focus-field(index: int, show-suggestions: bool) {
+        root.field-focus-index = index;
+        root.open-suggestions-on-focus = show-suggestions;
+        root.field-focus-request += 1;
+    }
+
+    function confirm-section(index: int) {
+        if !root.draft-enabled { return; }
+        if index < 0 || index >= root.section-matches.length { return; }
+        root.section-menu-open = false;
+        root.received-edited(root.suggestion-field, root.section-matches[index].code);
+    }
+
+    function submit-draft() {
+        if !root.entry-enabled || root.setup-visible || root.review-visible { return; }
+        let index = root.unconfirmed-field();
+        if index >= 0 {
+            root.focus-field(index, true);
+        } else {
+            root.submit();
+            call-input.focus();
+        }
+    }
+    pure callback band-privileges(int, int, float) -> BandState;
+
+    VerticalLayout {
+        padding: 20px;
+        spacing: 12px;
+        ScrollView {
+            horizontal-scrollbar-policy: always-off;
+            VerticalLayout {
+                spacing: 12px;
+                // Station identity and the complete transmitted exchange stay together,
+                // above the received contact. sent-exchange includes the durable CQP serial
+                // (or the original exchange while correcting a contact).
+                HorizontalLayout {
+                    height: max(station-info.min-height, exchange-info.min-height);
+                    spacing: 28px;
+                    station-info := VerticalLayout {
+                        min-width: 0px; preferred-width: 0px; horizontal-stretch: 1;
+                        spacing: 2px;
+                        HorizontalLayout {
+                            height: 36px; spacing: 12px;
+                            Label { text: "OUR CALLSIGN"; vertical-alignment: center; }
+                            Text { text: root.station-call; accessible-label: "Our callsign"; color: Theme.green; font-weight: 600; font-size: 30px; min-width: 0px; preferred-width: 0px; horizontal-stretch: 1; overflow: elide; vertical-alignment: center; }
+                        }
+                        Text { text: root.station-call == "Not set" ? "Set up a log to begin" : root.phonetics(root.station-call); color: Theme.muted; font-size: 20px; height: max(28px, self.preferred-height); wrap: word-wrap; }
+                    }
+                    exchange-info := VerticalLayout {
+                        visible: !root.general-log;
+                        min-width: 0px; preferred-width: 0px; horizontal-stretch: 1;
+                        spacing: 2px;
+                        HorizontalLayout {
+                            height: 36px; spacing: 12px;
+                            Label { text: root.general-log ? "SENT REPORT" : root.pota-activation ? "OUR PARK" : (root.editing ? "SENT" : "SEND") + (root.serial-contest ? " · SERIAL / LOCATION" : " · CLASS / SECTION"); vertical-alignment: center; }
+                            Text { text: root.sent-exchange; accessible-label: "Our sent exchange"; color: Theme.green; font-weight: 600; font-size: 30px; min-width: 0px; preferred-width: 0px; horizontal-stretch: 1; overflow: elide; vertical-alignment: center; }
+                        }
+                        Text { text: root.sent-readback; color: Theme.muted; font-size: 20px; height: max(28px, self.preferred-height); wrap: word-wrap; }
+                    }
+                }
+                Rectangle {
+                    height: max(contact-content.min-height, contact-content.preferred-height);
+                    background: Theme.surface;
+                    border-radius: 10px;
+                    border-width: 1px;
+                    border-color: root.duplicate ? Theme.orange : Theme.line;
+                    contact-content := VerticalLayout {
+                        padding: 12px;
+                        spacing: 4px;
+                        HorizontalLayout {
+                            height: 32px;
+                            spacing: 12px;
+                            Label { text: root.editing ? "EDIT CONTACT" : "CURRENT CONTACT"; vertical-alignment: center; }
+                            if root.duplicate: Label { text: "DUPE"; accessible-label: "DUPE"; color: Theme.orange; vertical-alignment: center; }
+                            Rectangle { horizontal-stretch: 1; background: transparent; }
+                            if root.editing: Text { text: root.edit-frequency + " MHz"; color: Theme.ink; font-weight: 600; vertical-alignment: center; }
+                            if !root.editing: FrequencyEditor {
+                                value: root.frequency;
+                                entry-enabled: root.entry-enabled && !root.setup-visible && !root.review-visible;
+                                apply(value) => { return root.change-frequency(value); }
+                                finished => { root.draft-changed(); call-input.focus(); }
+                            }
+                            Label { text: "MODE"; vertical-alignment: center; }
+                            if root.editing: Text { text: root.edit-mode; color: Theme.ink; vertical-alignment: center; }
+                            if !root.editing: ComboBox {
+                                width: 100px;
+                                model: ["USB", "CW", "Data", "LSB", "FM", "AM", "FT8", "FT4", "RTTY", "PSK31"];
+                                enabled: root.entry-enabled && !root.setup-visible && !root.review-visible;
+                                current-index <=> root.mode-index;
+                                selected(value) => { root.draft-changed(); }
+                            }
+                            Action { height: 32px; text: root.running ? "Switch to Search & Pounce" : "Switch to Run"; icon: root.running ? @image-url("icons/radio.svg") : @image-url("icons/search.svg"); action-enabled: !root.setup-visible && !root.review-visible; clicked => { root.running = !root.running; } }
+                        }
+                        HorizontalLayout {
+                            spacing: 14px;
+                            VerticalLayout {
+                                min-width: 0px;
+                                preferred-width: 0px;
+                                horizontal-stretch: 2;
+                                spacing: 6px;
+                                Label { text: "CALLSIGN"; height: 20px; }
+                                call-input := ContactInput {
+                                    input-label: "Callsign";
+                                    entry-enabled: root.draft-enabled && !root.setup-visible && !root.review-visible;
+                                    text <=> root.callsign;
+                                    placeholder-text: "W1AW";
+                                    edited => { root.draft-changed(); }
+                                    accepted => {
+                                        if !root.required-exchange { root.submit-draft(); }
+                                        else { root.focus-field(0, false); }
+                                    }
+                                }
+                                Text {
+                                    height: max(48px, self.preferred-height);
+                                    min-width: 0px;
+                                    preferred-width: 0px;
+                                    overflow: elide;
+                                    text: root.phonetics(root.callsign);
+                                    color: Theme.ink; font-size: 18px;
+                                    wrap: word-wrap; vertical-alignment: top;
+                                }
+                            }
+                            if root.general-log: VerticalLayout {
+                                min-width: 0px;
+                                preferred-width: 0px;
+                                max-width: 180px;
+                                horizontal-stretch: 1;
+                                spacing: 6px;
+                                Label { text: "SENT REPORT"; height: 20px; }
+                                ContactInput {
+                                    input-label: "Sent report";
+                                    entry-enabled: root.draft-enabled && !root.setup-visible && !root.review-visible;
+                                    text <=> root.sent-report;
+                                    placeholder-text: "59";
+                                    font-size: 32px;
+                                    edited => { root.draft-changed(); }
+                                    accepted => { root.focus-field(0, false); }
+                                }
+                            }
+                            for field[index] in root.received-fields: entry-column := VerticalLayout {
+                                min-width: 0px;
+                                preferred-width: 0px;
+                                max-width: root.general-log ? 180px : root.width;
+                                horizontal-stretch: 1;
+                                spacing: 6px;
+                                property <[SectionSuggestion]> matches: root.exchange-suggestions(field.key, field.value);
+                                property <int> focus-request: root.field-focus-request;
+                                property <bool> input-focused: field-input.has-input-focus;
+                                property <string> model-value: field.value;
+
+                                changed model-value => {
+                                    if field-input.text != self.model-value {
+                                        field-input.text = self.model-value;
+                                    }
+                                }
+
+                                property <length> anchor-x: field-input.absolute-position.x - root.absolute-position.x;
+                                property <length> anchor-y: field-input.absolute-position.y - root.absolute-position.y + field-input.height + 4px;
+                                property <length> anchor-width: field-input.width;
+                                changed anchor-x => { if root.suggestion-field == index { root.suggestions-x = self.anchor-x; } }
+                                changed anchor-y => { if root.suggestion-field == index { root.suggestions-y = self.anchor-y; } }
+                                changed anchor-width => { if root.suggestion-field == index { root.suggestions-width = self.anchor-width; } }
+
+                                function show-suggestions(selection: int) {
+                                    root.suggestion-field = index;
+                                    root.section-matches = self.matches;
+                                    root.suggestions-label = field.label + " suggestions";
+                                    root.suggestions-x = self.anchor-x;
+                                    root.suggestions-y = self.anchor-y;
+                                    root.suggestions-width = self.anchor-width;
+                                    root.section-selection = selection;
+                                    root.section-menu-open = self.matches.length > 0;
+                                }
+
+                                changed focus-request => {
+                                    if root.field-focus-index == index {
+                                        field-input.focus();
+                                        if root.open-suggestions-on-focus { self.show-suggestions(0); }
+                                    }
+                                }
+                                changed input-focused => {
+                                    if !self.input-focused && root.suggestion-field == index {
+                                        root.section-menu-open = false;
+                                    }
+                                }
+
+                                Label { text: field.heading; height: 20px; }
+                                field-input := ContactInput {
+                                    input-label: field.label;
+                                    entry-enabled: root.draft-enabled && !root.setup-visible && !root.review-visible;
+                                    text: field.value;
+                                    placeholder-text: field.example;
+                                    numeric: field.numeric;
+                                    font-size: root.general-log ? 32px : (field.code-lookup || index > 0) && field.value.character-count > 5 ? 24px : 44px;
+                                    edited => {
+                                        root.received-edited(index, self.text);
+                                        parent.show-suggestions(0);
+                                    }
+                                    key-pressed(event) => {
+                                        if event.text == Key.Escape || event.text == Key.Tab || event.text == Key.Backtab {
+                                            root.section-menu-open = false;
+                                            if event.text == Key.Escape { return accept; }
+                                        }
+                                        if event.repeat && event.text == Key.Return { return accept; }
+                                        if parent.matches.length > 0 {
+                                            if event.text == Key.DownArrow {
+                                                parent.show-suggestions(root.section-menu-open ? min(root.section-selection + 1, parent.matches.length - 1) : 0);
+                                                return accept;
+                                            }
+                                            if event.text == Key.UpArrow {
+                                                parent.show-suggestions(root.section-menu-open ? max(0, root.section-selection - 1) : 0);
+                                                return accept;
+                                            }
+                                        }
+                                        reject
+                                    }
+                                    accepted => {
+                                        if parent.matches.length > 0 {
+                                            if root.section-menu-open && root.suggestion-field == index {
+                                                root.confirm-section(root.section-selection);
+                                            } else {
+                                                parent.show-suggestions(0);
+                                            }
+                                        } else if index + 1 < root.received-fields.length {
+                                            root.focus-field(index + 1, false);
+                                        } else {
+                                            root.submit-draft();
+                                        }
+                                    }
+                                }
+                                VerticalLayout {
+                                    min-height: 48px + (field.status != "" ? 24px : 0px);
+                                    spacing: 4px;
+                                    Text {
+                                        height: self.text == "" ? 0px : self.preferred-height;
+                                        min-width: 0px;
+                                        preferred-width: 0px;
+                                        text: !field.code-lookup || field.value.character-count <= 3 || (field.long-readback && entry-column.matches.length == 0) ? root.phonetics(field.value) : "";
+                                        accessible-label: self.text;
+                                        color: Theme.ink; font-size: 18px;
+                                        wrap: word-wrap; overflow: elide;
+                                    }
+                                    Text {
+                                        height: self.text == "" ? 0px : self.preferred-height;
+                                        min-width: 0px;
+                                        preferred-width: 0px;
+                                        text: root.exchange-readback(field.key, field.value);
+                                        accessible-label: self.text;
+                                        color: Theme.muted; font-size: 18px;
+                                        wrap: word-wrap; overflow: elide;
+                                    }
+                                    if field.status != "": Text { text: field.status; color: Theme.green; font-size: 16px; height: 24px; overflow: elide; }
+                                }
+                            }
+                            VerticalLayout {
+                                width: root.editing ? 136px : 72px;
+                                spacing: 6px;
+                                Rectangle { height: 20px; background: transparent; }
+                                Rectangle {
+                                    height: root.editing ? 112px : 72px;
+                                    background: transparent;
+                                    if !root.editing: HorizontalLayout {
+                                        height: 72px;
+                                        spacing: 8px;
+                                        Action { width: 32px; height: 72px; icon-size: 24px; text: "Log contact · Enter"; action-enabled: root.entry-enabled && !root.setup-visible && !root.review-visible; icon: @image-url("icons/check.svg"); primary: true; clicked => { root.submit-draft(); } }
+                                        Action { width: 32px; height: 72px; icon-size: 24px; quiet: true; text: root.serial-contest ? "Skip serial" : "Clear entry"; help: root.serial-contest ? "Clear the entry and skip this serial." : "Clear the unfinished contact."; action-enabled: root.entry-enabled && !root.setup-visible && !root.review-visible; icon: @image-url("icons/close.svg"); clicked => { if root.entry-enabled { root.clear-draft(); call-input.focus(); } } }
+                                    }
+                                    if root.editing: VerticalLayout {
+                                        spacing: 8px;
+                                        Action { width: 136px; height: 32px; show-label: true; text: "Save"; action-enabled: root.entry-enabled && !root.setup-visible && !root.review-visible; primary: true; clicked => { root.submit-draft(); } }
+                                        Action { width: 136px; height: 32px; show-label: true; quiet: true; text: "Delete"; action-enabled: root.entry-enabled && !root.setup-visible && !root.review-visible; clicked => { if root.entry-enabled { root.section-menu-open = false; root.delete-contact(); call-input.focus(); } } }
+                                        Action { width: 136px; height: 32px; show-label: true; quiet: true; text: "Cancel edit"; help: "Cancel these changes and return to the unfinished contact."; action-enabled: root.entry-enabled && !root.setup-visible && !root.review-visible; clicked => { if root.entry-enabled { root.clear-draft(); call-input.focus(); } } }
+                                    }
+                                }
+                            }
+                        }
+                        if root.contact-warning != "": HorizontalLayout {
+                            height: 24px; spacing: 12px;
+                            Text {
+                                text: root.contact-warning;
+                                color: Theme.orange; font-size: 18px;
+                                min-width: 0px; preferred-width: 0px; horizontal-stretch: 1; overflow: elide;
+                            }
+                        }
+                        Rectangle {
+                            height: root.details-visible ? root.details-height : 0px;
+                            clip: true;
+                            visible: self.height > 0px;
+                            background: transparent;
+                            accessible-role: groupbox;
+                            accessible-label: "Contact details";
+                            animate height { duration: 200ms; easing: ease-in-out; }
+                            VerticalLayout {
+                                height: root.details-height;
+                                spacing: 8px;
+                                if root.configured: HorizontalLayout {
+                                    height: 32px; spacing: 10px;
+                                    Label { text: "Operator"; vertical-alignment: center; }
+                                    LineEdit {width:160px;height:32px;text <=> root.operator-call;accessible-label:"Operator callsign";enabled:root.details-visible && root.draft-enabled && !root.setup-visible && !root.review-visible;edited=>root.draft-changed();}
+                                    Action {
+                                        width:32px;height:32px;quiet:true;
+                                        text:"Swap operator and logger";
+                                        icon:@image-url("icons/swap.svg");
+                                        icon-rotation:root.swap-rotation;
+                                        action-enabled:root.details-visible && root.entry-enabled && !root.setup-visible && !root.review-visible;
+                                        clicked => {
+                                            root.swap-rotation += 180deg;
+                                            let previous-operator = root.operator-call;
+                                            root.operator-call = root.logger-call;
+                                            root.logger-call = previous-operator;
+                                            root.draft-changed();
+                                        }
+                                    }
+                                    Label { text: "Logger"; vertical-alignment: center; }
+                                    LineEdit {width:160px;height:32px;text <=> root.logger-call;accessible-label:"Logger callsign";enabled:root.details-visible && root.draft-enabled && !root.setup-visible && !root.review-visible;edited=>root.draft-changed();}
+                                    Rectangle {horizontal-stretch:1;background:transparent;}
+                                }
+                                if root.pota-activation: HorizontalLayout {height:32px;spacing:10px;
+                                    Label {text:"Sent report (optional)";vertical-alignment:center;}
+                                    LineEdit {width:160px;height:32px;text <=> root.sent-report;accessible-label:"Sent report";enabled:root.details-visible && root.draft-enabled && !root.setup-visible && !root.review-visible;edited=>root.draft-changed();}
+                                    Rectangle {horizontal-stretch:1;background:transparent;}
+                                }
+                                HorizontalLayout {
+                                    CheckBox {text:"Uncertain exchange";checked <=> root.uncertain;enabled:root.details-visible && root.draft-enabled && !root.setup-visible && !root.review-visible;toggled=>root.draft-changed();}
+                                    CheckBox {text:root.pota-activation ? "Exclude from upload" : "Don't score this contact";checked <=> root.excluded;enabled:root.details-visible && root.draft-enabled && !root.setup-visible && !root.review-visible;toggled=>root.draft-changed();}
+                                }
+                                LineEdit {text <=> root.notes;placeholder-text:"Notes";accessible-label:"Notes";enabled:root.details-visible && root.draft-enabled && !root.setup-visible && !root.review-visible;edited=>root.draft-changed();}
+                                if root.editing: HorizontalLayout {
+                                    LineEdit {text <=> root.correction-utc;placeholder-text:"UTC date and time";accessible-label:"Contact time (UTC)"; Tooltip {text:@markdown("UTC date and time: YYYY-MM-DD HH:MM:SS");}enabled:root.details-visible && root.entry-enabled && !root.setup-visible && !root.review-visible;edited=>root.draft-changed();}
+                                    LineEdit {text <=> root.correction-frequency;placeholder-text:"MHz";accessible-label:"Contact frequency (MHz)";enabled:root.details-visible && root.entry-enabled && !root.setup-visible && !root.review-visible;edited=>root.draft-changed();}
+                                    ComboBox {model:["USB","CW","Data","LSB","FM","AM","FT8","FT4","RTTY","PSK31"];current-index <=> root.correction-mode;enabled:root.details-visible && root.entry-enabled && !root.setup-visible && !root.review-visible;selected=>root.draft-changed();}
+                                }
+                            }
+                        }
+                        HorizontalLayout {
+                            height: 24px;
+                            Rectangle { horizontal-stretch: 1; background: transparent; }
+                            Action {
+                                width: 64px; height: 24px; quiet: true;
+                                accessible-expanded: root.details-visible;
+                                action-enabled: !root.setup-visible && !root.review-visible;
+                                text: (root.details-visible ? "Hide contact details" : "Show contact details") + (root.notes != "" || root.uncertain || root.excluded ? " · has notes or flags" : "");
+                                icon: root.details-visible ? @image-url("icons/chevron-up.svg") : @image-url("icons/chevron-down.svg");
+                                clicked => { root.details-visible = !root.details-visible; }
+                                Rectangle {
+                                    visible: root.notes != "" || root.uncertain || root.excluded;
+                                    x: parent.width - 10px; y: 4px;
+                                    width: 6px; height: 6px; border-radius: 3px; background: Theme.orange;
+                                }
+                            }
+                            Rectangle { horizontal-stretch: 1; background: transparent; }
+                        }
+                    }
+                }
+                Rectangle {
+                    visible:root.current-band == "20m";
+                    height: root.current-band == "20m" ? 100px : 0px;
+                    background: Theme.band;
+                    border-radius: 10px;
+                    VerticalLayout {
+                        padding: 8px;
+                        spacing: 2px;
+                        HorizontalLayout {
+                            height: 30px;
+                            spacing: 12px;
+                            Label { text: "20m · US license limits"; vertical-alignment: center; }
+                            Rectangle { horizontal-stretch: 1; background: transparent; }
+                            Label { text: "LICENSE CLASS"; vertical-alignment: center; }
+                            ComboBox {
+                                width: 135px;
+                                enabled: !root.setup-visible && !root.review-visible;
+                                model: ["Novice", "Technician", "General", "Advanced", "Extra"];
+                                current-index <=> root.license-index;
+                            }
+                        }
+                        Rectangle {
+                            height: 26px;
+                            HorizontalLayout {
+                                spacing: 0px;
+                                BandSegment { horizontal-stretch: 25; allowed: root.band-state.extra-low; label: "E"; }
+                                BandSegment { horizontal-stretch: 125; allowed: root.band-state.data; label: "E/A/G"; }
+                                BandSegment { horizontal-stretch: 25; allowed: root.band-state.extra-phone; label: "E"; }
+                                BandSegment { horizontal-stretch: 50; allowed: root.band-state.advanced-phone; label: "E/A"; }
+                                BandSegment { horizontal-stretch: 125; allowed: root.band-state.general-phone; label: "E/A/G"; }
+                            }
+                            band-marker := Rectangle { x: (parent.width - 3px) * root.tuning / 350; width: 3px; background: Theme.orange; }
+                        }
+                        HorizontalLayout {
+                            Text { width: 64px; text: "14.000"; color: Theme.muted; font-size: 16px; }
+                            Text {
+                                min-width: 0px;
+                                preferred-width: 0px;
+                                horizontal-stretch: 1;
+                                text: root.band-state.description;
+                                color: root.band-state.allowed ? Theme.muted : Theme.orange;
+                                horizontal-alignment: center;
+                                font-size: 18px;
+                            }
+                            Text { width: 64px; text: "14.350"; color: Theme.muted; font-size: 16px; horizontal-alignment: right; }
+                        }
+                    }
+                }
+                if root.current-band != "20m": Text {text:root.current-band + " · License limits shown for US 20m only.";color:Theme.muted;wrap:word-wrap;}
+                HorizontalLayout {
+                    height: 24px; spacing: 20px;
+                    Text { text: root.score-summary; font-size: 20px; font-weight: 600; color: Theme.ink; min-width: 0px; preferred-width: 0px; horizontal-stretch: 1; overflow: elide; }
+                    if root.deleted-call != "": Button {
+                        height: 24px;
+                        text: "Restore " + root.deleted-call;
+                        enabled: root.entry-enabled && !root.setup-visible && !root.review-visible;
+                        clicked => { root.undo-delete(); }
+                    }
+                }
+                ContactList {
+                    contacts: root.contacts;
+                    entry-enabled: root.entry-enabled && !root.setup-visible && !root.review-visible;
+                    selected <=> root.selected-contact;
+                    edit-contact(index) => { root.edit-contact(index); call-input.focus(); }
+                }
+            }
+        }
+        VerticalLayout {
+            height: 44px + (root.storage-message != "" || root.notification != "" ? 36px : 0px);
+            spacing: 4px;
+            if root.storage-message != "" || root.notification != "": HorizontalLayout {
+                height: 32px; spacing: 12px;
+                Text {
+                    text: root.storage-message != "" ? root.storage-message : root.notification;
+                    accessible-label: "Log notification";
+                    color: root.retry-available ? Theme.orange : Theme.muted;
+                    font-size: 16px; vertical-alignment: center;
+                    min-width: 0px; preferred-width: 0px; horizontal-stretch: 1; overflow: elide;
+                }
+                if root.retry-available: Button { text: "Retry save"; height: 32px; enabled: !root.setup-visible && !root.review-visible; clicked => { root.retry-save(); } }
+            }
+            HorizontalLayout {
+                height: 44px; spacing: 8px;
+                Label { text: "LOG"; width: 32px; height: 32px; vertical-alignment: center; }
+                ComboBox {
+                    width: 240px; height: 32px;
+                    accessible-label: "Current log";
+                    model: root.sessions;
+                    current-index <=> root.session-index;
+                    enabled: root.entry-enabled && !root.setup-visible && !root.review-visible;
+                    selected(value) => root.switch-session(root.session-index);
+                }
+                Action { text: "New log"; width: 104px; height: 32px; show-label: true; quiet: true; action-enabled: root.entry-enabled && !root.setup-visible && !root.review-visible; clicked => { root.setup-visible = true; } }
+                Action { text: root.backup-busy ? "Backing up…" : "Back up"; width: 96px; height: 32px; show-label: true; quiet: true; action-enabled: !root.backup-busy && root.entry-enabled && !root.setup-visible && !root.review-visible; clicked => { root.backup-log(); } }
+                Action { text: "Review & export"; width: 120px; height: 32px; show-label: true; quiet: true; action-enabled: root.entry-enabled && root.configured && !root.score-pending && !root.setup-visible && !root.review-visible; clicked => root.show-review(); }
+                Rectangle { horizontal-stretch: 1; background: transparent; }
+                Rectangle { width: 1px; height: 40px; background: Theme.line; }
+                VerticalLayout {
+                    width: 104px; height: 44px; spacing: 2px;
+                    Label { text: "RADIO"; height: 20px; vertical-alignment: center; }
+                    Text { text: "disconnected"; height: 22px; color: Theme.muted; font-size: 16px; vertical-alignment: center; }
+                }
+                Rectangle { width: 1px; height: 40px; background: Theme.line; }
+                VerticalLayout {
+                    width: 152px; height: 44px; spacing: 0px;
+                    HorizontalLayout {
+                        height: 22px; spacing: 8px;
+                        Label { text: "UTC"; width: 48px; vertical-alignment: center; }
+                        Text { text: root.utc; width: 96px; color: Theme.ink; font-family: "monospace"; font-size: 18px; horizontal-alignment: right; }
+                    }
+                    HorizontalLayout {
+                        height: 22px; spacing: 8px;
+                        Label { text: "LOCAL"; width: 48px; vertical-alignment: center; }
+                        Text { text: root.local-time; width: 96px; color: Theme.ink; font-family: "monospace"; font-size: 18px; horizontal-alignment: right; }
+                    }
+                }
+                Rectangle { width: 1px; height: 40px; background: Theme.line; }
+                Action { width: 32px; height: 32px; text: Theme.dark ? "Light mode" : "Dark mode"; icon: Theme.dark ? @image-url("icons/sun.svg") : @image-url("icons/moon.svg"); action-enabled: !root.setup-visible && !root.review-visible; clicked => { Theme.dark = !Theme.dark; Palette.color-scheme = Theme.dark ? ColorScheme.dark : ColorScheme.light; } }
+                Action { width: 32px; height: 32px; text: "Open operator display"; help: "Operator display"; icon: @image-url("icons/monitor.svg"); action-enabled: !root.setup-visible && !root.review-visible; clicked => root.show-operator(); }
+            }
+        }
+    }
+
+    Rectangle {
+        visible: root.setup-visible || root.review-visible;
+        z: 25;
+        width: parent.width; height: parent.height;
+        background: #00000066;
+        TouchArea { scroll-event(event) => { return accept; } }
+    }
+    setup := SetupPanel {
+        visible: root.setup-visible; z: 30;
+        width: min(root.setup-contest == 3 ? 620px : 920px, parent.width - 96px);
+        height: min(root.setup-contest == 3 ? 360px : 720px, parent.height - 96px);
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        busy: root.storage-busy; message: root.setup-message;
+        search-parks=>root.search-parks();
+        choose-park(index)=>root.choose-park(index);
+        choose-region(index)=>root.choose-park-region(index);
+        refresh-parks=>root.refresh-parks();
+        create => root.create-session();
+        cancel => root.close-setup();
+    }
+    review := ReviewPanel {
+        visible:root.review-visible;z:30;
+        width:min(920px,parent.width - 96px);
+        height:min(720px,parent.height - 96px);
+        x:(parent.width - self.width) / 2;
+        y:(parent.height - self.height) / 2;
+        summary:root.review-summary;issues:root.review-issues;message:root.status;
+        field-day:!root.serial-contest && !root.pota-activation;activation:root.pota-activation;
+        busy:root.storage-busy;bonuses:root.review-bonuses;
+        bonus-changed(index,quantity,evidence)=>root.bonus-changed(index,quantity,evidence);
+        save=>root.save-review(0);export-submission=>root.save-review(1);export-archive=>root.save-review(2);
+        next-issue=>root.review-next();close=>{root.review-visible=false;}
+    }
+    // Overlay suggestions without changing the entry fields or band-panel layout.
+    Rectangle {
+        visible: root.section-menu-open && root.section-matches.length > 0;
+        z: 10;
+        width: max(root.suggestions-width, 330px);
+        height: root.section-matches.length * 40px + 30px;
+        x: min(root.suggestions-x, root.width - self.width - 20px);
+        y: root.suggestions-y;
+        background: Theme.surface;
+        border-width: 1px;
+        border-color: Theme.line;
+        border-radius: 6px;
+        accessible-role: list;
+        accessible-label: root.suggestions-label;
+        accessible-item-count: root.section-matches.length;
+        VerticalLayout {
+            padding: 4px;
+            spacing: 0px;
+            for suggestion[index] in root.section-matches: Rectangle {
+                height: 40px;
+                background: root.section-selection == index || touch.has-hover ? Theme.band : Theme.surface;
+                accessible-role: list-item;
+                accessible-label: suggestion.code + " — " + suggestion.name;
+                accessible-item-selected: root.section-selection == index;
+                accessible-action-default => { root.confirm-section(index); }
+                Text {
+                    x: 10px;
+                    width: parent.width - 20px;
+                    text: suggestion.code + " — " + suggestion.name;
+                    color: Theme.ink;
+                    font-size: 14px;
+                    vertical-alignment: center;
+                    overflow: elide;
+                }
+                touch := TouchArea { clicked => { root.confirm-section(index); } }
+            }
+            Text { height: 22px; text: "↑/↓ choose · Enter select · Esc close"; color: Theme.muted; font-size: 14px; vertical-alignment: center; }
+        }
+    }
+
+}
+

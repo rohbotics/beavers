@@ -1,0 +1,17 @@
+/target
+
+# Local logs and SQLite sidecars
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Local version control and editor files
+/.vcs/
+/.fslckout
+/_FOSSIL_
+/.agents/
+/.aws/
+/.codex/
+*.swp
+*.swo
+__pycache__/
