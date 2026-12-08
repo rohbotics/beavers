@@ -21,10 +21,6 @@ orange alerts, large contact entry, and a quiet second display for the radio ope
 
 ![New log dialog with General logging selected and fields for the log name, station callsign, and location](docs/screenshots/new-log.png)
 
-### Operator display
-
-![Separate operator display showing the tuned frequency, mode, and sent exchange with phonetic readback](docs/screenshots/operator-display.png)
-
 ## Run
 
 Install a current stable Rust toolchain, then:
