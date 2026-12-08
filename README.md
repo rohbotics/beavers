@@ -11,6 +11,20 @@ A Rust + Slint ham radio logging prototype with durable local SQLite storage.
 The visual direction is a warm paper surface, forest-green station rail, restrained
 orange alerts, large contact entry, and a quiet second display for the radio operator.
 
+## Screenshots
+
+### Contact entry
+
+![Field Day contact entry with a draft exchange, band limits, and a populated log](docs/screenshots/contact-entry.png)
+
+### New log setup
+
+![New log dialog with General logging selected and fields for the log name, station callsign, and location](docs/screenshots/new-log.png)
+
+### Operator display
+
+![Separate operator display showing the tuned frequency, mode, and sent exchange with phonetic readback](docs/screenshots/operator-display.png)
+
 ## Run
 
 Install a current stable Rust toolchain, then:
