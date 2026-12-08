@@ -1,5 +1,9 @@
 # Beavers
 
+<img src="ui/icons/logger.png" alt="Beavers logo" width="128">
+
+*beavers, the friendly logger*
+
 See the [current roadmap](docs/roadmap.md) for completed work and next steps.
 
 A Rust + Slint ham radio logging prototype with durable local SQLite storage.
